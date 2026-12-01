@@ -29,7 +29,7 @@
       cart.push(entry);
     }
     saveCart(cart);
-    showToast((item.modifier_name ? item.name + " — " + item.modifier_name : item.name) + " added to cart");
+    openCartDrawer();
   }
   window.ssAddToCart = addToCart;
 
@@ -50,9 +50,14 @@
   /* ---- Badge ---- */
   function updateBadge(){
     const n = cartCount();
+    /* Old-style badges (hidden when 0) */
     document.querySelectorAll(".ss-cart-badge").forEach(b => {
       b.textContent = n;
       b.style.display = n > 0 ? "flex" : "none";
+    });
+    /* Inline badges (always visible, show count) */
+    document.querySelectorAll(".ss-cart-badge-inline").forEach(b => {
+      b.textContent = n;
     });
   }
 
@@ -71,15 +76,6 @@
     document.body.style.overflow = "";
   }
 
-  function showToast(msg){
-    const t = document.getElementById("cart-toast");
-    if(!t) return;
-    t.textContent = msg || "Added to cart";
-    t.classList.add("show");
-    clearTimeout(t._tid);
-    t._tid = setTimeout(() => t.classList.remove("show"), 2200);
-  }
-
   /* ---- Render drawer ---- */
   function renderCartDrawer(){
     const body = document.getElementById("cart-drawer-body");
@@ -89,8 +85,8 @@
     const cart = getCart();
 
     if(cart.length === 0){
-      body.innerHTML = '<div class="cart-empty">Your cart is empty.</div>';
-      footer.innerHTML = '<a class="cart-continue" href="/shop/">Continue shopping</a>';
+      body.innerHTML = '<div style="padding: 80px 0; text-align: center; display: flex; flex-direction: column; gap: 28px; align-items: center"><span style="font-family: \'Cormorant Garamond\', serif; font-style: italic; font-size: 20px; color: #6B5F52">Your cart is empty.</span><button type="button" class="lnk" onclick="window.location=\'/shop/\'">Explore the collection</button></div>';
+      footer.innerHTML = '';
       return;
     }
 
@@ -99,26 +95,31 @@
     cart.forEach((item, idx) => {
       const lineTotal = item.price * item.quantity;
       subtotal += lineTotal;
-      html += `<div class="cart-item">
-        ${item.image ? `<img class="cart-item-img" src="${item.image}" alt="${item.name}">` : `<div class="cart-item-img"></div>`}
-        <div>
-          <div class="cart-item-name">${item.modifier_name ? item.name + ' — ' + item.modifier_name : item.name}</div>
-          <div class="cart-item-price">${fmt(item.price)}</div>
-          <div class="cart-item-controls">
-            <button class="cart-qty-btn" data-action="minus" data-idx="${idx}" aria-label="Decrease quantity">&minus;</button>
-            <span class="cart-qty">${item.quantity}</span>
-            <button class="cart-qty-btn" data-action="plus" data-idx="${idx}" aria-label="Increase quantity">+</button>
-            <button class="cart-remove" data-action="remove" data-idx="${idx}">Remove</button>
+      const displayName = item.modifier_name ? item.name : item.name;
+      const blendText = item.modifier_name || '';
+      html += `<div style="display: flex; gap: 18px; padding: 24px 0; border-bottom: 1px solid #E3DBCF">
+        <div style="width: 84px; height: 104px; flex: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden">${item.image ? `<img src="${item.image}" alt="" aria-hidden="true" style="width: 100%; height: 100%; object-fit: cover">` : ''}</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 19px">${displayName}</span>
+          ${blendText ? `<span style="font-size: 9.5px; color: #6B5F52">${blendText}</span>` : ''}
+          <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center">
+            <div style="display: inline-flex; align-items: center; border: 1px solid #CFC4B4">
+              <button type="button" data-action="minus" data-idx="${idx}" aria-label="Decrease" style="background: none; border: 0; width: 44px; min-height: 44px; cursor: pointer; color: #2E2A28; font-family: 'DM Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .24em">&minus;</button>
+              <span style="min-width: 22px; text-align: center; font-size: 10.5px">${item.quantity}</span>
+              <button type="button" data-action="plus" data-idx="${idx}" aria-label="Increase" style="background: none; border: 0; width: 44px; min-height: 44px; cursor: pointer; color: #2E2A28; font-family: 'DM Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .24em">+</button>
+            </div>
+            <span style="font-size: 10.5px">${fmt(lineTotal)}</span>
           </div>
+          <button type="button" data-action="remove" data-idx="${idx}" style="align-self: flex-start; background: none; border: 0; padding: 8px 0; color: #6B5F52; cursor: pointer; font-size: 9.5px !important; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .24em">Remove</button>
         </div>
       </div>`;
     });
     body.innerHTML = html;
 
     footer.innerHTML = `
-      <div class="cart-subtotal"><span>Subtotal</span><strong>${fmt(subtotal)}</strong></div>
-      <button class="cart-checkout-btn" id="cart-checkout-btn">Checkout</button>
-      <a class="cart-continue" href="/shop/">Continue shopping</a>
+      <div style="display: flex; justify-content: space-between; font-size: 10.5px"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+      <span style="font-size: 9.5px; color: #6B5F52">Shipping calculated at checkout</span>
+      <button type="button" class="btn" id="cart-checkout-btn" style="width: 100%; text-align: center">Checkout</button>
     `;
 
     /* Wire up qty/remove buttons */
@@ -132,7 +133,8 @@
     });
 
     /* Wire up checkout button */
-    document.getElementById("cart-checkout-btn").addEventListener("click", startCheckout);
+    const checkoutBtn = document.getElementById("cart-checkout-btn");
+    if(checkoutBtn) checkoutBtn.addEventListener("click", startCheckout);
   }
 
   /* ---- Checkout ---- */
@@ -146,93 +148,48 @@
   function injectDrawer(){
     if(document.getElementById("cart-drawer-overlay")) return;
 
-    /* Cart icon in nav-links (desktop) */
-    const navLinks = document.querySelector(".nav-links");
-    if(navLinks){
-      const cartBtn = document.createElement("button");
-      cartBtn.id = "cart-toggle";
-      cartBtn.setAttribute("aria-label", "Cart");
-      cartBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="ss-cart-badge" style="display:none">0</span>';
-      navLinks.appendChild(cartBtn);
-    }
-
-    /* Mobile cart icon next to hamburger */
-    const menuToggle = document.getElementById("menuToggle");
-    if(menuToggle){
-      const mobileCart = document.createElement("button");
-      mobileCart.id = "cart-toggle-mobile";
-      mobileCart.setAttribute("aria-label", "Cart");
-      mobileCart.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="ss-cart-badge" style="display:none">0</span>';
-      menuToggle.parentNode.insertBefore(mobileCart, menuToggle);
-    }
-
     /* Drawer overlay + panel */
     const drawer = document.createElement("div");
     drawer.id = "cart-drawer-overlay";
-    drawer.innerHTML = '<div id="cart-drawer"><div id="cart-drawer-header"><span>Your Cart</span><button id="cart-drawer-close" aria-label="Close cart">&times;</button></div><div id="cart-drawer-body"></div><div id="cart-drawer-footer"></div></div>';
+    drawer.innerHTML = `<div id="cart-drawer-veil"></div>
+      <aside id="cart-drawer" role="dialog" aria-label="Your cart">
+        <div style="padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E3DBCF">
+          <span style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px">Your cart</span>
+          <button type="button" class="lnk" id="cart-drawer-close" aria-label="Close cart">Close</button>
+        </div>
+        <div id="cart-drawer-body" style="flex: 1; overflow-y: auto; padding: 8px 40px"></div>
+        <div id="cart-drawer-footer" style="padding: 32px 40px 40px; border-top: 1px solid #E3DBCF; display: flex; flex-direction: column; gap: 20px"></div>
+      </aside>`;
     document.body.appendChild(drawer);
 
     /* Styles */
     const style = document.createElement("style");
     style.textContent = `
-      #cart-toggle,#cart-toggle-mobile{background:none;border:0;color:var(--coffee);cursor:pointer;padding:4px;position:relative;display:inline-flex;align-items:center;transition:color .3s}
-      #cart-toggle:hover,#cart-toggle-mobile:hover{color:var(--sienna)}
-      #cart-toggle{display:inline-flex}
-      #cart-toggle-mobile{display:none}
-      @media(max-width:980px){#cart-toggle-mobile{display:inline-flex}}
-      .ss-cart-badge{position:absolute;top:-4px;right:-6px;background:var(--sienna);color:#fff;font-family:var(--mono);font-size:9px;font-weight:400;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1}
-      #cart-drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(36,31,33,.4);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+      .btn{background:#2E2A28;color:#F8F5EF;border:1px solid #2E2A28;padding:18px 28px;min-height:52px;cursor:pointer;transition:background .3s,color .3s;font-family:'DM Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.24em}
+      .btn:hover{background:transparent;color:#2E2A28}
+      .lnk{font:400 10.5px/1 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;border:0;border-bottom:1px solid #B8AC9B;padding:0 0 8px;background:none;cursor:pointer;color:#2E2A28}
+      #cart-drawer-overlay{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s}
       #cart-drawer-overlay.open{opacity:1;pointer-events:auto}
-      #cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);z-index:91;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 40px rgba(36,31,33,.12)}
+      #cart-drawer-veil{position:absolute;inset:0;background:rgba(46, 42, 40, .28)}
+      #cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#F8F5EF;z-index:91;display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(46, 42, 40, .08);transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
       #cart-drawer-overlay.open #cart-drawer{transform:translateX(0)}
-      #cart-drawer-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid rgba(36,31,33,.1)}
-      #cart-drawer-header span{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--coffee)}
-      #cart-drawer-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--char);line-height:1;padding:0 4px}
-      #cart-drawer-body{flex:1;overflow-y:auto;padding:0}
-      #cart-drawer-footer{padding:20px 24px;border-top:1px solid rgba(36,31,33,.1)}
-      .cart-item{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:18px 24px;border-bottom:1px solid rgba(36,31,33,.08);align-items:start}
-      .cart-item-img{width:72px;height:90px;object-fit:cover;background:var(--cream)}
-      .cart-item-name{font-size:13px;letter-spacing:.03em;font-weight:400;margin-bottom:2px}
-      .cart-item-price{font-size:12px;color:var(--coffee);letter-spacing:.06em}
-      .cart-item-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
-      .cart-qty-btn{width:28px;height:28px;border:1px solid rgba(36,31,33,.18);background:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--char);transition:background .2s;font-family:var(--mono)}
-      .cart-qty-btn:hover{background:var(--cream)}
-      .cart-qty{font-size:13px;min-width:20px;text-align:center;letter-spacing:.04em}
-      .cart-remove{background:none;border:none;font-size:11px;color:var(--coffee);cursor:pointer;letter-spacing:.08em;text-transform:uppercase;margin-left:auto;padding:4px 0;transition:color .2s;font-family:var(--mono)}
-      .cart-remove:hover{color:var(--sienna)}
-      .cart-empty{text-align:center;padding:60px 24px;color:var(--coffee);font-size:13px;letter-spacing:.04em}
-      .cart-subtotal{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;margin-bottom:16px}
-      .cart-subtotal strong{font-weight:400}
-      .cart-checkout-btn{display:block;width:100%;text-align:center;background:var(--char);color:var(--cream);text-decoration:none;padding:17px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;transition:background .25s;border:none;cursor:pointer;font-family:var(--mono)}
-      .cart-checkout-btn:hover{background:var(--coffee)}
-      .cart-checkout-btn:disabled{opacity:.6;cursor:wait}
-      .cart-continue{display:block;text-align:center;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coffee);text-decoration:none;transition:color .2s}
-      .cart-continue:hover{color:var(--sienna)}
-      #cart-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--char);color:var(--cream);padding:14px 28px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;z-index:200;transition:transform .4s cubic-bezier(.4,0,.2,1);pointer-events:none;white-space:nowrap}
-      #cart-toast.show{transform:translateX(-50%) translateY(0)}
-      .ss-qty-picker{display:flex;align-items:center;gap:0;margin-bottom:16px}
-      .ss-qty-picker button{width:40px;height:40px;border:1px solid rgba(36,31,33,.18);background:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--char);font-family:var(--mono);transition:background .2s}
-      .ss-qty-picker button:hover{background:var(--cream)}
-      .ss-qty-picker span{width:48px;height:40px;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(36,31,33,.18);border-bottom:1px solid rgba(36,31,33,.18);font-size:14px;letter-spacing:.04em}
     `;
     document.head.appendChild(style);
 
-    /* Toast element */
-    const toast = document.createElement("div");
-    toast.id = "cart-toast";
-    toast.textContent = "Added to cart";
-    document.body.appendChild(toast);
-
     /* Event listeners */
-    const toggleBtn = document.getElementById("cart-toggle");
-    const toggleBtnMobile = document.getElementById("cart-toggle-mobile");
-    const overlay = document.getElementById("cart-drawer-overlay");
     const closeBtn = document.getElementById("cart-drawer-close");
+    const veil = document.getElementById("cart-drawer-veil");
 
-    if(toggleBtn) toggleBtn.addEventListener("click", openCartDrawer);
-    if(toggleBtnMobile) toggleBtnMobile.addEventListener("click", openCartDrawer);
     if(closeBtn) closeBtn.addEventListener("click", closeCartDrawer);
-    if(overlay) overlay.addEventListener("click", function(e){ if(e.target === this) closeCartDrawer(); });
+    if(veil) veil.addEventListener("click", closeCartDrawer);
+
+    /* Escape key */
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){
+        const overlay = document.getElementById("cart-drawer-overlay");
+        if(overlay && overlay.classList.contains("open")) closeCartDrawer();
+      }
+    });
 
     updateBadge();
     renderCartDrawer();

@@ -26,125 +26,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&amp;family=DM+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream:#F5F1DD; --paper:#F8F5EF; --oat:#C9BDA5; --char:#241F21; --coffee:#59493A;
-    --olive:#867B3A; --sienna:#9F5136; --rose:#7E5B5F;
-    --serif:"Moulin","Cormorant Garamond",Georgia,serif;
-    --mono:'DM Mono',monospace;
-    --gutter:clamp(20px,5vw,72px);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--char);font-family:var(--mono);font-weight:300;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
-  img{display:block;max-width:100%}
-  a{color:#2E2A28;text-decoration:none}a:hover{color:#6B5F52}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--coffee)}
-  .serif{font-family:var(--serif);font-weight:300;letter-spacing:.02em}
-
-  /* New design system */
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-  @media (max-width:1100px){.navside{display:none!important}.mnav{display:inline-flex!important}}
-  @media (max-width:760px){.wordmark{display:none!important}.hmark{display:block!important}.pad{padding-left:24px!important;padding-right:24px!important}}
-  .hdr{transition:padding .4s ease}.hdr.tight{padding-top:14px!important;padding-bottom:14px!important}
-  .rsv-btn{display:none!important}@media (max-width:1100px){.rsv-link{display:none!important}.rsv-btn{display:inline-flex!important}}
-  #dining-menu{display:none}
-  #dining-menu.open{display:block}
-  #mobile-menu{display:none}
-  #mobile-menu.open{display:flex}
-  #reserve-modal{display:none}
-  #reserve-modal.open{display:flex}
-  .lnk{font:400 10.5px/1 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #B8AC9B;padding-bottom:8px;display:inline-block}
-
-  /* Checkout layout */
-  .checkout-wrap{max-width:680px;margin:0 auto;padding:clamp(48px,6vw,88px) var(--gutter) clamp(80px,10vw,160px)}
-  .checkout-wrap h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,52px);line-height:1.1;margin:18px 0 0;letter-spacing:.01em}
-  .section-title{margin-top:48px;margin-bottom:20px}
-
-  /* Order summary */
-  .order-items{border-top:1px solid rgba(36,31,33,.12);margin-bottom:0}
-  .order-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(36,31,33,.08);font-size:13px;letter-spacing:.03em;gap:12px}
-  .order-row .item-name{flex:1;min-width:0}
-  .order-row .item-controls{display:flex;align-items:center;gap:0;flex-shrink:0}
-  .order-row .item-controls button{width:32px;height:32px;border:1px solid rgba(36,31,33,.18);background:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--char);font-family:var(--mono);transition:background .2s}
-  .order-row .item-controls button:hover{background:var(--cream)}
-  .order-row .item-controls span{width:36px;height:32px;display:flex;align-items:center;justify-content:center;font-size:13px;border-top:1px solid rgba(36,31,33,.18);border-bottom:1px solid rgba(36,31,33,.18)}
-  .order-row .item-price{font-size:13px;letter-spacing:.06em;flex-shrink:0;text-align:right;min-width:72px}
-  .order-row .item-remove{background:none;border:none;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--coffee);cursor:pointer;padding:4px 0;transition:color .2s;margin-left:8px;flex-shrink:0}
-  .order-row .item-remove:hover{color:var(--sienna)}
-  .edit-cart-link{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coffee);text-decoration:none;margin-top:12px;transition:color .2s}
-  .edit-cart-link:hover{color:var(--sienna)}
-  .order-total-row{display:flex;justify-content:space-between;padding:14px 0 0;font-size:13px;letter-spacing:.06em}
-  .order-total-row strong{font-weight:400}
-  .order-total-row.grand{padding-top:14px;margin-top:4px;border-top:1px solid rgba(36,31,33,.12);font-size:14px}
-  .order-shipping-note{font-size:11px;color:var(--coffee);letter-spacing:.04em;margin-top:4px}
-
-  /* Form */
-  .field{margin-bottom:16px}
-  .field label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coffee);margin-bottom:6px}
-  .field input, .field select{
-    width:100%;padding:16px 18px;border:1px solid rgba(36,31,33,.18);background:none;
-    font-family:var(--mono);font-size:14px;color:var(--char);transition:border-color .2s;outline:none;
-    border-radius:0;-webkit-appearance:none;appearance:none;
-  }
-  .field input:focus, .field select:focus{border-color:var(--char)}
-  .field input::placeholder{color:var(--coffee);opacity:.6}
-  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2359493A' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
-  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:500px){.row-2{grid-template-columns:1fr}}
-
-  /* Square payment containers */
-  #apple-pay-container,#google-pay-container{min-height:0;margin-bottom:0;overflow:hidden}
-  #apple-pay-container:empty,#google-pay-container:empty{display:none}
-  .wallet-divider{display:flex;align-items:center;gap:16px;margin:24px 0;color:var(--coffee);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-  .wallet-divider::before,.wallet-divider::after{content:'';flex:1;height:1px;background:rgba(36,31,33,.12)}
-  .wallet-divider.hidden{display:none}
-  #card-container{min-height:56px;margin-bottom:0}
-  #gift-card-container{min-height:56px;margin-bottom:0}
-  .gc-toggle{background:none;border:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coffee);cursor:pointer;padding:0;margin-top:8px;transition:color .2s}
-  .gc-toggle:hover{color:var(--sienna)}
-
-  /* Pay button */
-  .pay-btn{display:block;width:100%;text-align:center;background:var(--char);color:var(--cream);text-decoration:none;padding:21px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;transition:background .25s,opacity .25s;border:none;cursor:pointer;font-family:var(--mono);margin-top:40px}
-  .pay-btn:hover{background:var(--coffee)}
-  .pay-btn:disabled{opacity:.5;cursor:wait}
-  .secure-note{text-align:center;margin-top:16px;font-size:11px;color:var(--coffee);letter-spacing:.08em}
-
-  /* Error / success */
-  .msg{padding:16px 20px;margin-top:20px;font-size:13px;letter-spacing:.03em;line-height:1.6}
-  .msg-error{background:rgba(159,81,54,.08);border:1px solid rgba(159,81,54,.25);color:var(--sienna)}
-  .msg-success{background:rgba(134,123,58,.08);border:1px solid rgba(134,123,58,.25);color:var(--olive)}
-
-  /* Success state */
-  .success-state{text-align:center;padding:clamp(48px,8vw,100px) 0}
-  .success-state h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,48px);line-height:1.1;margin:18px 0 24px}
-  .success-state p{color:var(--coffee);max-width:42ch;margin:0 auto 20px}
-  .success-state .back-link{display:inline-block;margin-top:24px;border:1px solid var(--char);padding:15px 36px;text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;transition:background .2s}
-  .success-state .back-link:hover{background:var(--cream)}
-
-  /* Empty cart */
-  .empty-state{text-align:center;padding:clamp(48px,8vw,100px) 0}
-  .empty-state h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:18px 0 16px}
-  .empty-state p{color:var(--coffee);margin-bottom:28px}
-  .empty-state a{display:inline-block;border:1px solid var(--char);padding:15px 36px;text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;transition:background .2s}
-  .empty-state a:hover{background:var(--cream)}
-
-  /* Loading spinner */
-  .spinner{display:inline-block;width:16px;height:16px;border:1.5px solid var(--cream);border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:8px}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-
+body{margin:0;background:#F8F5EF;text-transform:uppercase;letter-spacing:.2em}
+a{color:#2E2A28;text-decoration:none}a:hover{color:#6B5F52}
+p{text-transform:uppercase;letter-spacing:.2em;font-size:11.5px!important;line-height:2.3!important;color:#4A4340}
+[style*="Cormorant"]:not([style*="letter-spacing: .3"]){letter-spacing:.12em!important;text-transform:uppercase!important}
+input,button,select{font-size:10.5px!important;text-transform:uppercase!important;letter-spacing:.24em!important;font-family:'DM Mono',monospace}
+input::placeholder{color:#8C8073}
+.lnk{font:400 10.5px/1 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;border:0;border-bottom:1px solid #B8AC9B;padding:0 0 8px;background:none;cursor:pointer;color:#2E2A28}
+.btn{background:#2E2A28;color:#F8F5EF;border:1px solid #2E2A28;padding:18px 28px;min-height:52px;cursor:pointer;transition:background .3s,color .3s;width:100%}
+.btn:hover{background:transparent;color:#2E2A28}
+.btn:disabled{opacity:.5;cursor:wait}
+.screen{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
+.field{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #CFC4B4;background:transparent;padding:12px 0;color:#2E2A28;outline:none}
+.field:focus{border-bottom-color:#2E2A28}
+select.field{-webkit-appearance:none;appearance:none;border-radius:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2359493A' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0 center;padding-right:20px}
+.spinner{display:inline-block;width:16px;height:16px;border:1.5px solid #F8F5EF;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg{padding:16px 20px;margin-top:20px;font-size:10.5px;letter-spacing:.12em;line-height:2}
+.msg-error{background:rgba(159,81,54,.08);border:1px solid rgba(159,81,54,.25);color:#9F5136}
+.msg-success{background:rgba(134,123,58,.08);border:1px solid rgba(134,123,58,.25);color:#867B3A}
+#apple-pay-container:empty,#google-pay-container:empty{display:none}
+.wallet-divider{display:flex;align-items:center;gap:16px;margin:24px 0;color:#6B5F52;font-size:10px;letter-spacing:.18em}
+.wallet-divider::before,.wallet-divider::after{content:'';flex:1;height:1px;background:#DDD4C7}
+.wallet-divider.hidden{display:none}
+#card-container{min-height:56px}
+#gift-card-container{min-height:56px}
+.gc-toggle{background:none;border:none;color:#6B5F52;cursor:pointer;padding:0;margin-top:8px;transition:color .2s}
+.gc-toggle:hover{color:#9F5136}
+@media(max-width:1100px){.navside{display:none!important}.mnav{display:inline-flex!important}[style*="gap: 96px"]{gap:48px!important}}
+@media(max-width:760px){.wordmark{display:none!important}.hmark{display:block!important}.pad{padding-left:24px!important;padding-right:24px!important}[style*="padding: 120px 48px"]{padding-top:80px!important}[style*="font-size: 22px; letter-spacing: .32em"]{font-size:15px!important;letter-spacing:.22em!important}[style*="padding: 12px 22px"]{padding:8px 12px!important;min-height:36px!important;font-size:9px!important;letter-spacing:.2em!important}[style*="padding: 24px 48px; display: grid"]{grid-template-columns:1fr auto 1fr!important;padding-top:18px!important;padding-bottom:18px!important}[style*="flex: 1 1 480px"],[style*="flex: 1 1 340px"]{flex-basis:100%!important}}
+.hdr{transition:padding .4s ease}.hdr.tight{padding-top:14px!important;padding-bottom:14px!important}
+#dining-menu{display:none}#dining-menu.open{display:block}
+#mobile-menu{display:none}#mobile-menu.open{display:flex}
 </style>
 </head>
 <body>
-<div style="background: #F8F5EF; color: #2E2A28; font-family: 'DM Mono', monospace; font-weight: 300; min-width: 0">
+<div style="background: #F8F5EF; color: #2E2A28; font-family: 'DM Mono', monospace; font-weight: 300; min-width: 0; min-height: 100vh">
 
 <header id="site-header" style="position: sticky; top: 0; z-index: 5; background: #F8F5EF; border-bottom: 1px solid #E3DBCF; box-shadow: none; transition: box-shadow .4s ease">
 <div class="pad hdr" style="max-width: 1360px; margin: 0 auto; padding: 24px 48px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px">
-<div style="display: flex; align-items: center"><button type="button" class="mnav" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" style="display: none; background: none; border: 0; padding: 12px 0; min-height: 44px; align-items: center; gap: 10px; cursor: pointer; color: #2E2A28; font-family: 'DM Mono', monospace"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M0 1 H24 M0 7 H24 M0 13 H24" stroke="#2E2A28" stroke-width="1"></path></svg></button><nav class="navside" style="display: flex; gap: 36px; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase"><a href="/our-story.html">Our Story</a><button type="button" id="dining-toggle" onclick="toggleDining()" aria-expanded="false" aria-controls="dining-menu" style="background: none; border: 0; padding: 0 0 4px; margin: 0; font-family: 'DM Mono', monospace; color: #2E2A28; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid transparent">Dining<svg id="dining-caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M1 2.5 L4 5.5 L7 2.5" fill="none" stroke="#2E2A28" stroke-width="1"></path></svg></button><a href="/rituals.html">Rituals</a><a href="/wellness.html">Wellness</a></nav></div>
-<a href="/" aria-label="Still &amp; Social home" style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; letter-spacing: .32em; text-transform: uppercase; text-align: center; white-space: nowrap; display: flex; justify-content: center; align-items: center"><span class="wordmark">Still &amp; Social</span><img class="hmark" src="/logos/stone-rituals.svg" alt="" aria-hidden="true" style="display: none; width: 44px; height: 44px; object-fit: contain"></a>
-<div style="display: flex; gap: 32px; justify-content: flex-end; align-items: center; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase">
-<a class="navside" href="/shop/">Shop</a>
-<a class="rsv-link" href="/dining/book.html" style="border: 1px solid #2E2A28; padding: 12px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Reserve</a><button type="button" class="rsv-btn" onclick="toggleReserve()" style="border: 1px solid #2E2A28; padding: 12px 22px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: uppercase; background: transparent; color: #2E2A28">Reserve</button>
+<div style="display: flex; align-items: center"><button type="button" class="mnav" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" style="display: none; background: none; border: 0; padding: 12px 0; min-height: 44px; align-items: center; gap: 10px; cursor: pointer; color: #2E2A28; font-family: 'DM Mono', monospace"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M0 1 H24 M0 7 H24 M0 13 H24" stroke="#2E2A28" stroke-width="1"></path></svg></button><nav class="navside" style="display: flex; gap: 36px; font-size: 10.5px; letter-spacing: .22em"><a href="/our-story.html">Our Story</a><button type="button" id="dining-toggle" onclick="toggleDining()" aria-expanded="false" aria-controls="dining-menu" style="background: none; border: 0; padding: 0 0 4px; margin: 0; font-family: 'DM Mono', monospace; color: #2E2A28; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid transparent">Dining<svg id="dining-caret" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M1 2.5 L4 5.5 L7 2.5" fill="none" stroke="#2E2A28" stroke-width="1"></path></svg></button><a href="/rituals.html">Rituals</a><a href="/wellness.html">Wellness</a></nav></div>
+<a href="/" aria-label="Still &amp; Social home" style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; letter-spacing: .32em; text-align: center; white-space: nowrap; display: flex; justify-content: center; align-items: center"><span class="wordmark">Still &amp; Social</span><img class="hmark" src="/logos/stone-rituals-final.png" alt="Still &amp; Social" style="display: none; width: 36px; height: 36px; object-fit: contain"></a>
+<div style="display: flex; gap: 32px; justify-content: flex-end; align-items: center; font-size: 10.5px; letter-spacing: .22em">
+<button type="button" class="lnk navside" onclick="window.location='/shop/'" style="border-bottom-color: transparent">Shop</button>
+<button type="button" onclick="ssOpenCartDrawer()" style="border: 1px solid #2E2A28; padding: 12px 22px; min-height: 44px; cursor: pointer; color: #2E2A28; display: inline-flex; gap: 10px; align-items: center; background: transparent; font: inherit; letter-spacing: inherit; text-transform: uppercase">Cart <span class="ss-cart-badge-inline">0</span></button>
 </div>
 </div>
 
@@ -154,16 +82,8 @@
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Dining Sanctuary</div>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; line-height: 1.3">Select a location</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Where nourishment becomes ritual.</div>
 </div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #DDD4C7">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid #DDD4C7"><a href="/dining/" style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 30px; line-height: 1">Monbulk</span><span style="font-size: 10px; color: #6B5F52">Dandenong Ranges, Victoria</span></a><a href="/dining/book.html" style="background: #2E2A28; color: #F8F5EF; padding: 12px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font-size: 10px">Reserve</a></div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid #DDD4C7; color: #7E7264"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 30px; line-height: 1">Further sanctuaries</span><span style="font-size: 10px">In time</span></div>
-<div style="margin-top: 32px"><a class="lnk" href="/dining/locations.html">View all locations</a></div>
 </div>
-<a href="/dining/" aria-label="Monbulk Dining Sanctuary" style="display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #E8DFD2"><div style="width:100%;height:100%;background:radial-gradient(ellipse at 50% 50%, #E8DFD2, #D8CBB7);display:flex;align-items:center;justify-content:center"></div></a>
-</div>
-<button type="button" onclick="toggleDining()" aria-label="Close menu" style="position: absolute; top: 20px; right: 40px; background: none; border: 0; padding: 12px; cursor: pointer; color: #6B5F52; min-width: 44px; min-height: 44px; font-family: 'DM Mono', monospace">Close</button>
 </div>
 
 <!-- Mobile menu overlay -->
@@ -172,36 +92,14 @@
 <nav style="margin-top: 56px; display: flex; flex-direction: column; gap: 26px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 28px; line-height: 1.1">
 <a href="/our-story.html">Our Story</a><a href="/dining/">Dining Sanctuary</a><a href="/dining/menus.html">Menus</a><a href="/rituals.html">Rituals</a><a href="/wellness.html">Wellness</a><a href="/shop/">Shop</a><a href="/journal/">Journal</a>
 </nav>
-<div style="margin-top: 48px; display: flex; flex-direction: column; gap: 14px; font-size: 10px; color: #6B5F52"><span>Dining Sanctuary · Locations</span><a href="/dining/" style="font-size: 11px; color: #2E2A28">Monbulk</a><a href="/dining/locations.html" style="font-size: 11px; color: #2E2A28">All locations</a></div>
-<button type="button" onclick="toggleReserve()" style="margin-top: 48px; background: #2E2A28; color: #F8F5EF; border: 0; padding: 18px; min-height: 52px; text-align: center; cursor: pointer; font-family: 'DM Mono', monospace">Reserve a table</button>
 <div style="margin-top: auto; padding-top: 48px; font-size: 9.5px; line-height: 2.1; color: #6B5F52">138 Main Road, Monbulk<br>Dandenong Ranges, Victoria</div>
-</div>
-
-<!-- Reserve modal overlay -->
-<div id="reserve-modal" role="dialog" aria-label="Choose a location" style="position: fixed; inset: 0; z-index: 31; background: #F8F5EF; flex-direction: column; padding: 18px 24px 40px; box-sizing: border-box; overflow-y: auto; animation: fade .4s ease both">
-<div style="display: flex; justify-content: flex-end; align-items: center; min-height: 52px"><button type="button" onclick="toggleReserve()" aria-label="Close" style="background: none; border: 0; padding: 12px 0; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: flex-end; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 L18 18 M18 2 L2 18" stroke="#2E2A28" stroke-width="1"></path></svg></button></div>
-<div style="margin-top: 24px; text-align: center; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; color: #6B5F52"><span style="width: 32px; height: 1px; background: #CFC4B4"></span><span>Reserve a table</span><span style="width: 32px; height: 1px; background: #CFC4B4"></span></div>
-<div style="margin-top: 22px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 28px; line-height: 1.2">Choose your <em>sanctuary.</em></div>
-</div>
-<div style="margin: 40px auto 0; width: 100%; max-width: 640px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<a href="/dining/book.html" style="display: flex; flex-direction: column; background: #F1EBE2; border: 1px solid #DDD4C7">
-<div style="width: 100%; aspect-ratio: 16 / 8; background: radial-gradient(ellipse at 50% 50%, #E8DFD2, #D8CBB7)"></div>
-<div style="padding: 24px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px"><div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; line-height: 1">Monbulk</div><div style="margin-top: 10px; font-size: 9px; color: #6B5F52">Dandenong Ranges</div></div><span style="background: #2E2A28; color: #F8F5EF; padding: 12px 16px; font-size: 9.5px">Book</span></div>
-</a>
-<a href="/dining/locations.html" style="display: flex; flex-direction: column; border: 1px solid #DDD4C7">
-<div style="width: 100%; aspect-ratio: 16 / 8; background: radial-gradient(ellipse at 50% 50%, #E0D8CC, #CFC4B4); opacity: .7"></div>
-<div style="padding: 24px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px"><div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; line-height: 1">[Second location]</div><div style="margin-top: 10px; font-size: 9px; color: #6B5F52">[Region]</div></div><span style="border: 1px solid #2E2A28; padding: 11px 15px; font-size: 9.5px">Book</span></div>
-</a>
-</div>
-<div style="margin-top: 36px; text-align: center; font-size: 9.5px; line-height: 2.2; color: #6B5F52">For nine or more guests, <a href="/dining/private.html" style="border-bottom: 1px solid #B8AC9B">enquire about private dining</a></div>
 </div>
 </header>
 
-<main>
-  <div class="checkout-wrap" id="checkout-wrap">
-    <!-- Populated by JS -->
-  </div>
+<main class="screen">
+<div id="checkout-wrap" class="pad" style="max-width: 1200px; margin: 0 auto; padding: 120px 48px 180px; display: flex; flex-wrap: wrap; gap: 96px; align-items: flex-start">
+<!-- Populated by JS -->
+</div>
 </main>
 
 <footer style="background: #EAE3D8; border-top: 1px solid #DDD4C7">
@@ -232,36 +130,30 @@
 </div>
 </footer>
 
+</div>
+
 <script src="assets/cart.js"></script>
 <script src="https://web.squarecdn.com/v1/square.js"></script>
 <script>
-/* --- Scroll: header compact + shadow --- */
+/* --- Header scroll + menus --- */
 (function(){
   var header = document.getElementById('site-header');
   var hdr = header.querySelector('.hdr');
   var scrolled = false;
-
   function onScroll(){
     var s = (window.scrollY || 0) > 40;
     if(s !== scrolled){
       scrolled = s;
-      if(s){
-        hdr.classList.add('tight');
-        header.style.boxShadow = '0 12px 32px rgba(46, 42, 40, .06)';
-      } else {
-        hdr.classList.remove('tight');
-        header.style.boxShadow = 'none';
-      }
+      if(s){ hdr.classList.add('tight'); header.style.boxShadow = '0 12px 32px rgba(46, 42, 40, .06)'; }
+      else { hdr.classList.remove('tight'); header.style.boxShadow = 'none'; }
     }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* --- Dining dropdown --- */
   var diningMenu = document.getElementById('dining-menu');
   var diningToggle = document.getElementById('dining-toggle');
   var diningCaret = document.getElementById('dining-caret');
   var diningOpen = false;
-
   window.toggleDining = function(){
     diningOpen = !diningOpen;
     diningMenu.classList.toggle('open', diningOpen);
@@ -270,10 +162,8 @@
     diningToggle.style.borderBottomColor = diningOpen ? '#2E2A28' : 'transparent';
   };
 
-  /* --- Mobile menu --- */
   var mobileMenu = document.getElementById('mobile-menu');
   var menuOpen = false;
-
   window.toggleMenu = function(){
     menuOpen = !menuOpen;
     mobileMenu.classList.toggle('open', menuOpen);
@@ -281,35 +171,11 @@
     document.body.style.overflow = menuOpen ? 'hidden' : '';
   };
 
-  /* --- Reserve modal --- */
-  var reserveModal = document.getElementById('reserve-modal');
-  var reserveOpen = false;
-
-  window.toggleReserve = function(){
-    reserveOpen = !reserveOpen;
-    reserveModal.classList.toggle('open', reserveOpen);
-    if(reserveOpen && menuOpen){
-      menuOpen = false;
-      mobileMenu.classList.remove('open');
-      document.querySelector('.mnav').setAttribute('aria-expanded', 'false');
-    }
-    document.body.style.overflow = reserveOpen ? 'hidden' : '';
-  };
-
-  /* --- Close dining menu on outside click --- */
   document.addEventListener('click', function(e){
-    if(diningOpen && !diningMenu.contains(e.target) && !diningToggle.contains(e.target)){
-      toggleDining();
-    }
+    if(diningOpen && !diningMenu.contains(e.target) && !diningToggle.contains(e.target)) toggleDining();
   });
-
-  /* --- Close overlays on Escape --- */
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){
-      if(reserveOpen) toggleReserve();
-      else if(menuOpen) toggleMenu();
-      else if(diningOpen) toggleDining();
-    }
+    if(e.key === 'Escape'){ if(menuOpen) toggleMenu(); else if(diningOpen) toggleDining(); }
   });
 })();
 
@@ -321,12 +187,13 @@
 
   /* Empty cart */
   if(!cart || cart.length === 0){
+    wrap.style.justifyContent = 'center';
     wrap.innerHTML = `
-      <div class="empty-state">
-        <p class="eyebrow">Checkout</p>
-        <h2>Your cart is empty</h2>
-        <p>Add something beautiful before checking out.</p>
-        <a href="/shop/">Back to the collection</a>
+      <div style="text-align: center; padding: 80px 0; width: 100%">
+        <div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Checkout</div>
+        <div style="margin: 24px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Your cart is <em>empty.</em></div>
+        <p style="margin: 32px 0 0">Add something beautiful before checking out.</p>
+        <div style="margin-top: 48px"><button type="button" class="lnk" onclick="window.location='/shop/'">Back to the collection</button></div>
       </div>`;
     return;
   }
@@ -335,7 +202,7 @@
   let subtotal = 0;
   cart.forEach(i => { subtotal += i.price * i.quantity; });
 
-  /* Build order summary */
+  /* Build order summary sidebar */
   function buildSummary(){
     const freshCart = window.ssGetCart ? ssGetCart() : [];
     if(!freshCart || freshCart.length === 0){
@@ -345,116 +212,78 @@
     let st = 0;
     let html = '';
     freshCart.forEach((i, idx) => {
-      const displayName = i.modifier_name ? i.name + ' &mdash; ' + i.modifier_name : i.name;
+      const displayName = i.modifier_name ? i.name + ' — ' + i.modifier_name : i.name;
       const lineTotal = i.price * i.quantity;
       st += lineTotal;
-      html += `<div class="order-row">
-        <span class="item-name">${displayName}</span>
-        <div class="item-controls">
-          <button data-co-action="minus" data-co-idx="${idx}" aria-label="Decrease">&minus;</button>
-          <span>${i.quantity}</span>
-          <button data-co-action="plus" data-co-idx="${idx}" aria-label="Increase">+</button>
-        </div>
-        <span class="item-price">${fmt(lineTotal)}</span>
-        <button class="item-remove" data-co-action="remove" data-co-idx="${idx}">Remove</button>
+      html += `<div style="display: flex; gap: 18px; align-items: center; padding: 20px 0; border-bottom: 1px solid #DDD4C7">
+        <div style="width: 64px; height: 80px; flex: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden">${i.image ? `<img src="${i.image}" alt="" aria-hidden="true" style="width: 100%; height: 100%; object-fit: cover">` : ''}</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 18px">${displayName}</span><span style="font-size: 9.5px; color: #6B5F52">Qty ${i.quantity}</span></div>
+        <span style="font-size: 10.5px">${fmt(lineTotal)}</span>
       </div>`;
     });
     document.getElementById('co-items').innerHTML = html;
     document.getElementById('co-subtotal').textContent = fmt(st);
     subtotal = st;
     if(typeof updateShipping === 'function') updateShipping();
-
-    /* Wire controls */
-    document.querySelectorAll('[data-co-action]').forEach(btn => {
-      btn.addEventListener('click', function(){
-        const idx = parseInt(this.dataset.coIdx);
-        const c = window.ssGetCart();
-        if(this.dataset.coAction === 'plus'){ c[idx].quantity++; }
-        else if(this.dataset.coAction === 'minus'){ if(c[idx].quantity > 1) c[idx].quantity--; else c.splice(idx, 1); }
-        else if(this.dataset.coAction === 'remove'){ c.splice(idx, 1); }
-        localStorage.setItem('ss_cart', JSON.stringify(c));
-        if(window.ssGetCart().length === 0){ window.location.href = '/shop/'; return; }
-        buildSummary();
-      });
-    });
   }
 
-  /* Render full checkout form */
+  /* Render two-column checkout */
   wrap.innerHTML = `
-    <p class="eyebrow">Checkout</p>
-    <h1>Your Order</h1>
-
-    <div class="section-title"><p class="eyebrow">Order Summary</p></div>
-    <div class="order-items" id="co-items"></div>
-    <div class="order-total-row"><span>Subtotal</span><strong id="co-subtotal">${fmt(subtotal)}</strong></div>
-    <div class="order-total-row"><span>Shipping</span><strong id="co-shipping">Select state</strong></div>
-    <div class="order-total-row grand"><span>Total</span><strong id="co-total">${fmt(subtotal)}</strong></div>
-    <a class="edit-cart-link" href="/shop/">Continue shopping</a>
-
-    <div class="section-title"><p class="eyebrow">Your Details</p></div>
-    <div class="field">
-      <label for="email">Email address</label>
-      <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
-    </div>
-
-    <div class="section-title"><p class="eyebrow">Shipping Address</p></div>
-    <div class="field">
-      <label for="ship-name">Full name</label>
-      <input type="text" id="ship-name" placeholder="Full name" required autocomplete="name">
-    </div>
-    <div class="field">
-      <label for="ship-address">Address</label>
-      <input type="text" id="ship-address" placeholder="Street address" required autocomplete="address-line1">
-    </div>
-    <div class="row-2">
-      <div class="field">
-        <label for="ship-city">City / Suburb</label>
-        <input type="text" id="ship-city" placeholder="Melbourne" required autocomplete="address-level2">
+    <form id="checkout-form" onsubmit="return false" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+      <div>
+        <div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Checkout</div>
+        <h1 style="margin: 24px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">A few <em>details.</em></h1>
       </div>
-      <div class="row-2">
-        <div class="field">
-          <label for="ship-state">State</label>
-          <select id="ship-state" required autocomplete="address-level1">
-            <option value="">State</option>
-            <option value="VIC">VIC</option>
-            <option value="NSW">NSW</option>
-            <option value="QLD">QLD</option>
-            <option value="SA">SA</option>
-            <option value="WA">WA</option>
-            <option value="TAS">TAS</option>
-            <option value="NT">NT</option>
-            <option value="ACT">ACT</option>
-          </select>
+      <fieldset style="border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+        <legend style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; margin-bottom: 28px">Contact</legend>
+        <label style="grid-column: 1 / -1"><span>Email</span><input class="field" type="email" id="email" required autocomplete="email"></label>
+      </fieldset>
+      <fieldset style="border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+        <legend style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; margin-bottom: 28px">Delivery</legend>
+        <label><span>First name</span><input class="field" id="ship-fname" required autocomplete="given-name"></label>
+        <label><span>Last name</span><input class="field" id="ship-lname" required autocomplete="family-name"></label>
+        <label style="grid-column: 1 / -1"><span>Address</span><input class="field" id="ship-address" required autocomplete="street-address"></label>
+        <label><span>Suburb</span><input class="field" id="ship-city" required autocomplete="address-level2"></label>
+        <label><span>State</span><select class="field" id="ship-state" required autocomplete="address-level1">
+          <option value="">State</option>
+          <option value="VIC">VIC</option><option value="NSW">NSW</option><option value="QLD">QLD</option>
+          <option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option>
+          <option value="NT">NT</option><option value="ACT">ACT</option>
+        </select></label>
+        <label><span>Postcode</span><input class="field" id="ship-postcode" required inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[0-9]{4}"></label>
+      </fieldset>
+      <fieldset style="border: 0; padding: 0; margin: 0">
+        <legend style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; margin-bottom: 28px">Shipping</legend>
+        <div style="border: 1px solid #2E2A28; padding: 22px 24px; display: flex; justify-content: space-between; gap: 16px; font-size: 10.5px"><span>Standard delivery</span><span id="co-ship-label" style="color: #6B5F52">Ships within five business days</span></div>
+      </fieldset>
+      <fieldset style="border: 0; padding: 0; margin: 0">
+        <legend style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; margin-bottom: 28px">Payment</legend>
+        <div id="apple-pay-container"></div>
+        <div id="google-pay-container"></div>
+        <div class="wallet-divider hidden" id="wallet-divider">or pay with card</div>
+        <div id="card-container"></div>
+        <button class="gc-toggle" id="gc-toggle" type="button">+ Add a gift card</button>
+        <div id="gc-section" style="display:none; margin-top: 24px">
+          <div id="gift-card-container"></div>
         </div>
-        <div class="field">
-          <label for="ship-postcode">Postcode</label>
-          <input type="text" id="ship-postcode" placeholder="3000" required autocomplete="postal-code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}">
-        </div>
+        <div id="msg-area"></div>
+      </fieldset>
+      <button type="button" class="btn" id="pay-btn">Place order</button>
+    </form>
+    <aside style="flex: 1 1 340px; min-width: 0; background: #F1EBE2; padding: 48px 40px; box-sizing: border-box; position: sticky; top: 120px">
+      <div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Your order</div>
+      <div id="co-items" style="margin-top: 28px; display: flex; flex-direction: column"></div>
+      <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px; font-size: 10.5px">
+        <div style="display: flex; justify-content: space-between"><span>Subtotal</span><span id="co-subtotal">${fmt(subtotal)}</span></div>
+        <div style="display: flex; justify-content: space-between; color: #6B5F52"><span>Shipping</span><span id="co-shipping">Calculated at payment</span></div>
+        <div style="display: flex; justify-content: space-between; border-top: 1px solid #DDD4C7; padding-top: 14px; margin-top: 4px"><span>Total</span><span id="co-total">${fmt(subtotal)}</span></div>
       </div>
-    </div>
-
-    <div class="section-title"><p class="eyebrow">Payment</p></div>
-    <div id="apple-pay-container"></div>
-    <div id="google-pay-container"></div>
-    <div class="wallet-divider hidden" id="wallet-divider">or pay with card</div>
-    <div id="card-container"></div>
-
-    <button class="gc-toggle" id="gc-toggle" type="button">+ Add a gift card</button>
-    <div id="gc-section" style="display:none">
-      <div class="section-title" style="margin-top:24px"><p class="eyebrow">Gift Card</p></div>
-      <div id="gift-card-container"></div>
-    </div>
-
-    <div id="msg-area"></div>
-
-    <button class="pay-btn" id="pay-btn" type="button">Pay ${fmt(subtotal)}</button>
-    <p class="secure-note">Secure payment powered by Square</p>
+    </aside>
   `;
 
   /* Shipping rates (cents) */
   const SHIPPING_RATES = {
-    VIC: 995,    /* $9.95 Melbourne Metro / VIC */
-    NSW: 1495, QLD: 1495, SA: 1495, WA: 1495, TAS: 1495, NT: 1495, ACT: 1495
+    VIC: 995, NSW: 1495, QLD: 1495, SA: 1495, WA: 1495, TAS: 1495, NT: 1495, ACT: 1495
   };
   let shippingCost = 0;
 
@@ -471,11 +300,10 @@
       if(shipEl) shipEl.textContent = fmt(shippingCost);
     } else {
       shippingCost = 0;
-      if(shipEl) shipEl.textContent = 'Select state';
+      if(shipEl) shipEl.textContent = 'Calculated at payment';
     }
     const total = subtotal + shippingCost;
     if(totalEl) totalEl.textContent = fmt(total);
-    if(payBtn && !payBtn.disabled) payBtn.textContent = 'Pay ' + fmt(total);
   }
 
   /* Build initial summary */
@@ -483,9 +311,6 @@
 
   /* Shipping recalc on state change */
   document.getElementById('ship-state').addEventListener('change', updateShipping);
-
-  /* Also recalc shipping when quantities change */
-  const origBuildSummary = buildSummary;
 
   /* ---------- INIT SQUARE ---------- */
   const APP_ID = 'sq0idp-ul2jh32N7Ksa_TxcwFwJCw';
@@ -529,21 +354,19 @@
   let applePay = null;
   try {
     const applePayReq = payments.paymentRequest({
-      countryCode: 'AU',
-      currencyCode: 'AUD',
+      countryCode: 'AU', currencyCode: 'AUD',
       total: { amount: (subtotal / 100).toFixed(2), label: 'Still & Social' }
     });
     applePay = await payments.applePay(applePayReq);
     await applePay.attach('#apple-pay-container');
     document.getElementById('wallet-divider').classList.remove('hidden');
-  } catch(e) { /* Apple Pay not available on this device/browser */ }
+  } catch(e) { /* Apple Pay not available */ }
 
   /* Google Pay */
   let googlePay = null;
   try {
     const googlePayReq = payments.paymentRequest({
-      countryCode: 'AU',
-      currencyCode: 'AUD',
+      countryCode: 'AU', currencyCode: 'AUD',
       total: { amount: (subtotal / 100).toFixed(2), label: 'Still & Social' }
     });
     googlePay = await payments.googlePay(googlePayReq);
@@ -551,30 +374,15 @@
     document.getElementById('wallet-divider').classList.remove('hidden');
   } catch(e) { /* Google Pay not available */ }
 
-  /* Wallet pay handler (Apple/Google Pay auto-tokenize on click) */
+  /* Wallet pay handler */
   async function handleWalletPay(walletResult) {
     if(walletResult.status !== 'OK') return;
     clearMsg();
-
-    const email = document.getElementById('email').value.trim();
-    const name = document.getElementById('ship-name').value.trim();
-    const address = document.getElementById('ship-address').value.trim();
-    const city = document.getElementById('ship-city').value.trim();
-    const state = document.getElementById('ship-state').value;
-    const postcode = document.getElementById('ship-postcode').value.trim();
-
-    if(!email || !name || !address || !city || !state || !postcode){
-      showMsg('Please fill in your details and shipping address first.', true);
-      return;
-    }
+    const fields = getFields();
+    if(!fields) return;
 
     payBtn.disabled = true;
     payBtn.innerHTML = '<span class="spinner"></span>Processing...';
-
-    const items = cart.map(i => ({
-      name: i.modifier_name ? i.name + ' — ' + i.modifier_name : i.name,
-      price: i.price, quantity: i.quantity
-    }));
 
     try {
       const res = await fetch('/api/pay', {
@@ -582,30 +390,15 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           token: walletResult.token,
-          items: items,
-          shipping: { name, email, address, city, state, postcode },
+          items: cart.map(i => ({ name: i.modifier_name ? i.name + ' — ' + i.modifier_name : i.name, price: i.price, quantity: i.quantity })),
+          shipping: fields,
           total: subtotal + shippingCost
         })
       });
       const data = await res.json();
-      if(data.success){
-        if(window.ssClearCart) ssClearCart();
-        wrap.innerHTML = `
-          <div class="success-state">
-            <p class="eyebrow">Order confirmed</p>
-            <h2>Thank you</h2>
-            <p>Your order has been placed. A confirmation will arrive at <strong>${email}</strong> shortly.</p>
-            <p style="font-size:12px;color:var(--coffee);letter-spacing:.04em">Order ID: ${data.orderId || ''}</p>
-            <a class="back-link" href="/shop/">Back to the collection</a>
-          </div>`;
-      } else {
-        showMsg(data.error || 'Payment failed. Please try again.', true);
-        resetBtn();
-      }
-    } catch(e) {
-      showMsg('Something went wrong. Please try again.', true);
-      resetBtn();
-    }
+      if(data.success){ handleSuccess(fields.email, data.orderId); }
+      else { showMsg(data.error || 'Payment failed. Please try again.', true); resetBtn(); }
+    } catch(e) { showMsg('Something went wrong. Please try again.', true); resetBtn(); }
   }
 
   if(applePay) {
@@ -640,29 +433,32 @@
   const payBtn = document.getElementById('pay-btn');
   payBtn.addEventListener('click', handlePay);
 
-  async function handlePay(){
-    clearMsg();
-
-    /* Validate fields */
+  function getFields(){
     const email = document.getElementById('email').value.trim();
-    const name = document.getElementById('ship-name').value.trim();
+    const fname = document.getElementById('ship-fname').value.trim();
+    const lname = document.getElementById('ship-lname').value.trim();
+    const name = fname + ' ' + lname;
     const address = document.getElementById('ship-address').value.trim();
     const city = document.getElementById('ship-city').value.trim();
     const state = document.getElementById('ship-state').value;
     const postcode = document.getElementById('ship-postcode').value.trim();
 
-    if(!email || !name || !address || !city || !state || !postcode){
-      showMsg('Please fill in all fields.', true);
-      return;
+    if(!email || !fname || !lname || !address || !city || !state || !postcode){
+      showMsg('Please fill in all fields.', true); return null;
     }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      showMsg('Please enter a valid email address.', true);
-      return;
+      showMsg('Please enter a valid email address.', true); return null;
     }
     if(!/^\d{4}$/.test(postcode)){
-      showMsg('Please enter a valid 4-digit postcode.', true);
-      return;
+      showMsg('Please enter a valid 4-digit postcode.', true); return null;
     }
+    return { name, email, address, city, state, postcode };
+  }
+
+  async function handlePay(){
+    clearMsg();
+    const fields = getFields();
+    if(!fields) return;
 
     payBtn.disabled = true;
     payBtn.innerHTML = '<span class="spinner"></span>Processing...';
@@ -671,29 +467,19 @@
     let cardToken = null;
     try {
       const result = await card.tokenize();
-      if(result.status === 'OK'){
-        cardToken = result.token;
-      } else {
+      if(result.status === 'OK'){ cardToken = result.token; }
+      else {
         const errs = result.errors ? result.errors.map(e => e.message).join('. ') : 'Card validation failed.';
-        showMsg(errs, true);
-        resetBtn();
-        return;
+        showMsg(errs, true); resetBtn(); return;
       }
-    } catch(e) {
-      showMsg('Card tokenisation failed. Please check your details.', true);
-      resetBtn();
-      return;
-    }
+    } catch(e) { showMsg('Card tokenisation failed. Please check your details.', true); resetBtn(); return; }
 
     /* Tokenize gift card if visible */
     let gcToken = null;
     if(giftCard && gcVisible){
       try {
         const gcResult = await giftCard.tokenize();
-        if(gcResult.status === 'OK'){
-          gcToken = gcResult.token;
-        }
-        /* If not OK, just skip gift card — pay with card only */
+        if(gcResult.status === 'OK') gcToken = gcResult.token;
       } catch(e) { /* skip */ }
     }
 
@@ -705,14 +491,10 @@
     });
 
     const payload = {
-      token: cardToken,
-      giftCardToken: gcToken,
-      items: items,
-      shipping: { name, email, address, city, state, postcode },
-      total: subtotal + shippingCost
+      token: cardToken, giftCardToken: gcToken, items: items,
+      shipping: fields, total: subtotal + shippingCost
     };
 
-    /* Send to API */
     try {
       const res = await fetch('/api/pay', {
         method: 'POST',
@@ -720,27 +502,22 @@
         body: JSON.stringify(payload)
       });
       const data = await res.json();
+      if(data.success){ handleSuccess(fields.email, data.orderId); }
+      else { showMsg(data.error || 'Payment failed. Please try again.', true); resetBtn(); }
+    } catch(err) { showMsg('Something went wrong. Please try again.', true); resetBtn(); }
+  }
 
-      if(data.success){
-        /* Clear cart and show success */
-        if(window.ssClearCart) ssClearCart();
-        wrap.innerHTML = `
-          <div class="success-state">
-            <p class="eyebrow">Order confirmed</p>
-            <h2>Thank you</h2>
-            <p>Your order has been placed. A confirmation will arrive at <strong>${email}</strong> shortly.</p>
-            <p style="font-size:12px;color:var(--coffee);letter-spacing:.04em">Order ID: ${data.orderId || ''}</p>
-            <a class="back-link" href="/shop/">Back to the collection</a>
-          </div>`;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        showMsg(data.error || 'Payment failed. Please try again.', true);
-        resetBtn();
-      }
-    } catch(err) {
-      showMsg('Something went wrong. Please try again.', true);
-      resetBtn();
-    }
+  function handleSuccess(email, orderId){
+    if(window.ssClearCart) ssClearCart();
+    /* Store order details for success page */
+    try {
+      sessionStorage.setItem('ss_order', JSON.stringify(cart.map(i => ({
+        qty: i.quantity,
+        name: i.modifier_name ? i.name + ' — ' + i.modifier_name : i.name,
+        blend: i.modifier_name || ''
+      }))));
+    } catch(e){}
+    window.location.href = '/shop/success.html';
   }
 
   function showMsg(text, isError){
@@ -749,17 +526,13 @@
     area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function clearMsg(){
-    document.getElementById('msg-area').innerHTML = '';
-  }
+  function clearMsg(){ document.getElementById('msg-area').innerHTML = ''; }
 
   function resetBtn(){
     payBtn.disabled = false;
-    payBtn.textContent = 'Pay ' + fmt(subtotal);
+    payBtn.textContent = 'Place order';
   }
 })();
 </script>
-</div>
-
 </body>
 </html>
