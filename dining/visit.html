@@ -70,7 +70,7 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 
 <!-- Dining mega-menu -->
 <div id="dining-menu" style="position: absolute; left: 0; right: 0; top: 100%; background: #F3EDE4; border-top: 1px solid #E3DBCF; border-bottom: 1px solid #E3DBCF; box-shadow: 0 30px 60px rgba(46, 42, 40, .08)">
-<div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 48px 48px 56px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center">
+<div class="pad" style="max-width: 960px; margin: 0 auto; padding: 48px 48px 56px; display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; align-items: center; gap: 20px">
 <a href="/dining/" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Dining Sanctuary</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 30px; line-height: 1">Monbulk</span><span style="font-size: 10px; color: #6B5F52">Dandenong Ranges, Victoria</span></a>
@@ -136,81 +136,287 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 
 <div style="height: 140px" aria-hidden="true"></div>
 
-<!-- Info sections -->
-<section style="background: #F1EBE2">
-<div class="pad" style="max-width: 1200px; margin: 0 auto; padding: 180px 48px; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>Before you arrive</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h2 style="margin: 32px 0 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Good to know</h2>
+<!-- FAQ Accordion -->
+<section style="background: #F8F5EF">
+<div class="pad" style="max-width: 780px; margin: 0 auto; padding: 0 48px 120px">
 
-<div style="margin-top: 80px; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #DDD4C7; border: 1px solid #DDD4C7" class="grid3">
+<!-- The experience -->
+<div style="margin-top: 0">
+<div style="text-align: center; margin-bottom: 32px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #9F5136">The experience</div>
+<div class="faq-list" style="display: flex; flex-direction: column; gap: 12px">
 
-<!-- Opening Hours -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Opening Hours</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Thursday to Sunday</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">5:00pm &#8211; 9:30pm<br>Kitchen closes at 9:00pm<br>Closed Monday to Wednesday</div>
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What is Still &amp; Social?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Still &amp; Social is a soulful dining sanctuary in Monbulk, nestled in the Dandenong Ranges. A space to slow down, eat well and savour what matters.</p>
+<p style="margin-top: 14px">Thoughtful food, meaningful details and hospitality with heart come together here. Whether you arrive for a quiet meal or a shared celebration, we want you to feel welcome, seen and at ease.</p>
+</div></div></div>
 </div>
 
-<!-- Location -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Location</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">138 Main Road, Monbulk</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Dandenong Ranges, Victoria<br>Approximately one hour from Melbourne CBD</div>
-<a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=138+Main+Road+Monbulk+VIC+3793">Open in maps</a>
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What can we look forward to during our visit?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>A warm welcome, a moment to settle and a meal prepared with care. Small rituals weave through your visit, inviting you to notice the details, enjoy the flavours and reconnect with the people beside you.</p>
+<p style="margin-top: 14px">Come as you are. Leave a little more whole.</p>
+</div></div></div>
 </div>
 
-<!-- Reservations -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Reservations</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Bookings recommended</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Walk-ins welcome when available<br>For groups of nine or more,<br>enquire about private dining</div>
-<a class="lnk" href="/dining/book.html">Reserve a table</a>
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What makes the Still &amp; Social experience distinctive?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>For us, hospitality begins with how you feel. The comfort of being welcomed, the pleasure of a thoughtfully prepared dish and the quiet care of someone noticing what you need.</p>
+<p style="margin-top: 14px">Every detail has a purpose. Together, they create a space where you can feel at home and enjoy the simple goodness of being around a table.</p>
+</div></div></div>
 </div>
 
-<!-- Parking -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Parking</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Free parking available</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Free street parking on Main Road<br>Additional parking behind the venue</div>
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What is the meaning behind the name Still &amp; Social?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Our name lives in the space between stillness and connection.</p>
+<p style="margin-top: 14px">&#8220;Still&#8221; is the pause. A moment to breathe, settle into your surroundings and savour what is before you. The warmth of a dish, the light across the table, the first sip of something lovely. Small things that become meaningful when we give them our attention.</p>
+<p style="margin-top: 14px">&#8220;Social&#8221; is the gathering. The stories shared over food, the laughter that comes easily and the comfort of being seen by the people around you.</p>
+<p style="margin-top: 14px">Together, they express the heart of Still &amp; Social. Time for yourself, time for one another and a place where both belong.</p>
+</div></div></div>
 </div>
 
-<!-- Dietary Requirements -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Dietary Requirements</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">All are welcome at our table</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Vegan, vegetarian and gluten-conscious options available<br>Please let us know of any allergies when booking<br>Our kitchen handles all major allergens</div>
-</div>
-
-<!-- Children -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Children</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Little ones are welcome</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Children are welcome<br>A dedicated children&#8217;s menu is available</div>
-</div>
-
-<!-- Dress Code -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Dress Code</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Come as you are</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Smart casual is the spirit of the space</div>
-</div>
-
-<!-- Takeaway -->
-<div style="background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Takeaway</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Carry the table home</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Our take home menu is available for order</div>
-<a class="lnk" href="https://www.stillandsocial.com/s/splash">Order takeaway</a>
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>How would you describe the atmosphere?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Warm, grounded and gently social. Soft lighting, thoughtful details and the familiar sounds of people sharing a meal bring the sanctuary to life.</p>
+</div></div></div>
 </div>
 
 </div>
+</div>
 
-<!-- Private Dining -->
-<div style="margin-top: 72px; width: 100%; max-width: 600px; border: 1px solid #DDD4C7; background: #F1EBE2; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Private Dining</div>
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">For larger gatherings</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Available for groups of nine or more</div>
-<a class="lnk" href="/dining/private.html">Enquire about private dining</a>
+<!-- At the table -->
+<div style="margin-top: 96px">
+<div style="text-align: center; margin-bottom: 32px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #9F5136">At the table</div>
+<div class="faq-list" style="display: flex; flex-direction: column; gap: 12px">
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What inspires your menu?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Our menu explores Thai-inspired fusion, bringing familiar flavours together with fresh influences and care for the cultures they come from.</p>
+<p style="margin-top: 14px">Food with feeling, thoughtfully prepared and grounded in flavour. Explore our current dining menu to discover what you might enjoy at your table.</p>
+<div style="margin-top: 22px"><a class="lnk" href="/dining/menus.html">View menu</a></div>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Can you accommodate dietary preferences and allergies?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>We offer separate vegan and gluten-free menus, with choices to help you feel comfortable and considered when dining with us.</p>
+<p style="margin-top: 14px">Please share any dietary requirements or allergies when booking and let our team know when you arrive. We will guide you through suitable options.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Are you fully licensed, and do you allow BYO?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>We are fully licensed, with a beverage menu thoughtfully selected to complement our food. Our team will be happy to guide you towards something that suits your taste and the dishes at your table.</p>
+<p style="margin-top: 14px">We do not offer BYO.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>May we enjoy the sanctuary at home?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Yes. On evenings when home is where you need to be, let us take care of the cooking. Our take-home menu brings a little of the sanctuary to your own table, with food prepared with the same warmth and care you would find here.</p>
+<p style="margin-top: 14px">Whether you are settling in for a quiet evening or gathering with loved ones, order through our website or call us during opening hours. Our team will be happy to help you choose something you will enjoy.</p>
+<div style="margin-top: 22px"><a class="lnk" href="https://www.stillandsocial.com/s/splash" target="_blank">Order take-home</a></div>
+</div></div></div>
+</div>
+
+</div>
+</div>
+
+<!-- Visiting us -->
+<div style="margin-top: 96px">
+<div style="text-align: center; margin-bottom: 32px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #9F5136">Visiting us</div>
+<div class="faq-list" style="display: flex; flex-direction: column; gap: 12px">
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What are your opening hours?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>We welcome you for dinner Thursday to Sunday, from 5:00 pm to 9:30 pm. Our kitchen usually closes around 8:30 pm, allowing time to enjoy your meal before the evening comes to a close.</p>
+<p style="margin-top: 14px">For private gatherings, lunch and dinner arrangements are available any day of the week, subject to availability.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Where is Still &amp; Social located?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>You will find Still &amp; Social in Monbulk, in the heart of the Dandenong Ranges.</p>
+<p style="margin-top: 14px">Whether you are part of our local community or exploring the hills for the day, we look forward to welcoming you. Our address and directions are on our contact page.</p>
+<div style="margin-top: 22px"><a class="lnk" href="/contact.html">Get directions</a></div>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Where may we park when visiting?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Street parking is available along Main Road, with additional parking located behind Still &amp; Social.</p>
+<p style="margin-top: 14px">We recommend taking a moment to check the nearby signage for any parking restrictions or time limits.</p>
+<p style="margin-top: 14px">If you are unfamiliar with Monbulk or would like a little guidance when you arrive, our team will be more than happy to assist.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Are children welcome at the sanctuary?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Yes. Little ones are part of the gathering, too, and we have a children&#8217;s menu for them to enjoy.</p>
+<p style="margin-top: 14px">Please include children in your total guest count when booking so we can prepare a place for everyone.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What accessibility arrangements are available?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Please contact us before booking to discuss any access requirements, including entry, wheelchair space or bathroom facilities.</p>
+<p style="margin-top: 14px">Our team will explain the layout and available arrangements so you have the information you need to plan your visit comfortably.</p>
+</div></div></div>
+</div>
+
+</div>
+</div>
+
+<!-- Planning your time with us -->
+<div style="margin-top: 96px">
+<div style="text-align: center; margin-bottom: 32px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #9F5136">Planning your time with us</div>
+<div class="faq-list" style="display: flex; flex-direction: column; gap: 12px">
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Do you recommend reserving a table in advance?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>We recommend booking ahead, particularly on weekends. You can reserve your table through our website.</p>
+<p style="margin-top: 14px">If your visit is a little more spontaneous, you are welcome to stop by. We will happily seat you when a table is available.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>How much time is allocated for our reservation?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Most reservations allow approximately two hours to enjoy your meal and time together.</p>
+<p style="margin-top: 14px">If you would like a little longer, please let us know when booking. We will do our best to accommodate you, subject to availability.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>How may we amend or cancel our reservation?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>We understand that plans can change. Please let us know as soon as possible if you need to amend or cancel your reservation, so we can assist you and make the table available to other guests.</p>
+<p style="margin-top: 14px">Please refer to your booking confirmation for the cancellation terms that apply to your reservation. For private gatherings or personalised arrangements, contact our team directly to discuss any changes.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>What should we do if our arrival is delayed?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Please give us a call if you are delayed so we know to expect you. We generally hold tables for 15 minutes after the reservation time.</p>
+<p style="margin-top: 14px">If you expect to arrive later, our team can advise on the available arrangements. Your original seating end time may still apply.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Do surcharges apply on weekends and public holidays?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>A 10% surcharge applies on weekends and a 15% surcharge applies on public holidays.</p>
+<p style="margin-top: 14px">Thank you for supporting the people who prepare your food, welcome you in and care for your time with us.</p>
+</div></div></div>
+</div>
+
+</div>
+</div>
+
+<!-- Gathering & celebrating -->
+<div style="margin-top: 96px">
+<div style="text-align: center; margin-bottom: 32px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #9F5136">Gathering &amp; celebrating</div>
+<div class="faq-list" style="display: flex; flex-direction: column; gap: 12px">
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>How can you help us personalise a special occasion?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>We would love to help you mark a moment that matters, with personal touches that reflect you and the occasion.</p>
+<p style="margin-top: 14px">Please allow at least 48 hours&#8217; notice for personalised arrangements. Special packages and additional setups, including anniversary arrangements, require a deposit. We will talk through the details, pricing and deposit with you before confirming.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>May we bring a cake for our celebration?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Of course. You are very welcome to bring a cake to mark your celebration.</p>
+<p style="margin-top: 14px">Our team will be pleased to present and serve it for you, with our compliments, so you can simply enjoy the moment with those around you.</p>
+<p style="margin-top: 14px">If there is anything special you would like us to know, please share it with us when booking and we will take care of the details with you.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>How may we arrange a reservation for a larger group?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>For gatherings of more than 10 guests, we invite you to contact our team by phone or through our <a href="/contact.html" style="color: #9F5136; border-bottom: 1px solid #9F5136">contact page</a> so we can personally arrange the details with you.</p>
+<p style="margin-top: 14px">Still &amp; Social can welcome up to 38 guests for a seated dining experience, or up to 50 guests for a standing cocktail-style gathering.</p>
+<p style="margin-top: 14px">From menu arrangements and dietary requirements to the finer details of your occasion, our team will be pleased to help you create a gathering that feels considered and beautifully yours.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Do you offer a set menu for larger gatherings?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>For groups of eight or more, we offer a set menu to bring ease to the gathering and help us care for the whole table.</p>
+<p style="margin-top: 14px">Please contact us to discuss menu options and share any dietary requirements in advance, so we can guide you through suitable arrangements.</p>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>May we reserve the sanctuary for a private occasion?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Yes. The sanctuary can be yours for a private celebration, gathering or event, with lunch or dinner arrangements available any day of the week, subject to availability.</p>
+<p style="margin-top: 14px">We can work with you on the food, drinks, table styling and personal touches, giving care to the details that make the occasion feel like you.</p>
+<p style="margin-top: 14px">Explore our private events page or contact us with your preferred date, approximate guest count and a little about what you have in mind.</p>
+<div style="margin-top: 22px"><a class="lnk" href="/dining/private.html">Private events</a></div>
+</div></div></div>
+</div>
+
+</div>
+</div>
+
+<!-- Giving -->
+<div style="margin-top: 96px">
+<div style="text-align: center; margin-bottom: 32px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #9F5136">Giving</div>
+<div class="faq-list" style="display: flex; flex-direction: column; gap: 12px">
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>May we purchase a gift voucher for someone special?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Yes. Gift vouchers are available in-store and through our website.</p>
+<p style="margin-top: 14px">A meal to look forward to. Time to reconnect. A thoughtful way to offer someone a little of the warmth and care you wish for them.</p>
+<div style="margin-top: 22px"><a class="lnk" href="/shop/gift-cards.html">Buy a gift voucher</a></div>
+</div></div></div>
+</div>
+
+<div class="faq-item" style="background: #F1EBE2; overflow: hidden; transition: background .4s ease">
+<button class="faq-btn" aria-expanded="false" style="width: 100%; background: transparent; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; line-height: 1.8; color: #2E2A28"><span>Do you offer a loyalty program for returning guests?</span><span class="faq-icon" style="width: 12px; height: 12px; position: relative; flex-shrink: 0"><span style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #9F5136; transform: translateY(-50%)"></span><span class="faq-vert" style="position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: #9F5136; transform: translateX(-50%); transition: transform .35s ease, opacity .35s ease"></span></span></button>
+<div class="faq-body" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease"><div style="overflow: hidden"><div style="padding: 4px 32px 28px; font-size: 11px; line-height: 2.2; letter-spacing: .16em; text-transform: uppercase; color: #6B5F52">
+<p>Yes. Still &amp; Social Loyalty offers a little something to enjoy each time you return.</p>
+<p style="margin-top: 14px">Ask our team how to join and learn about the rewards available. It is our way of thanking you for making us part of your everyday rituals.</p>
+</div></div></div>
+</div>
+
+</div>
+</div>
+
+<!-- Closing CTA -->
+<div style="margin-top: 112px; text-align: center; padding: 80px 48px; background: #F1EBE2">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; letter-spacing: .06em; text-transform: uppercase">May we help with anything else?</h3>
+<p style="margin: 28px auto 0; max-width: 460px; color: #6B5F52">If there is something we have not answered, we would love to hear from you. Whether you are planning your first visit or a special gathering, our team is here to help.</p>
+<div style="margin-top: 28px; width: 32px; height: 1px; background: #9F5136; opacity: .6; display: inline-block"></div>
+<div style="margin-top: 28px"><a href="/contact.html" style="background: #2E2A28; color: #F8F5EF; padding: 16px 32px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; font-size: 10.5px; letter-spacing: .24em">Get in touch</a></div>
+</div>
+
+<!-- Bottom image -->
+<div style="margin-top: 112px; aspect-ratio: 21 / 9; overflow: hidden; background: #E8DFD2">
+<img loading="lazy" src="/images/daf9097e9443b398fa7fcd4953f26392.jpg" alt="Dandenong Ranges" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
 </div>
 
 </div>
@@ -377,22 +583,27 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   });
 
   /* --- FAQ accordion --- */
-  document.querySelectorAll('.acc').forEach(function(btn){
+  var allFaqItems = document.querySelectorAll('.faq-item');
+  allFaqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-btn');
     btn.addEventListener('click', function(){
-      var content = btn.nextElementSibling;
-      var sign = btn.querySelector('[aria-hidden]');
-      var isOpen = content.style.display !== 'none';
-      // Close all
-      document.querySelectorAll('.acc').forEach(function(b){
-        var c = b.nextElementSibling;
-        var s = b.querySelector('[aria-hidden]');
-        if(c) c.style.display = 'none';
-        if(s) s.textContent = '+';
-        b.setAttribute('aria-expanded', 'false');
+      var isOpen = item.classList.contains('open');
+      allFaqItems.forEach(function(i){
+        i.classList.remove('open');
+        i.style.background = '#F1EBE2';
+        var b = i.querySelector('.faq-body');
+        if(b) b.style.gridTemplateRows = '0fr';
+        var v = i.querySelector('.faq-vert');
+        if(v){ v.style.transform = 'translateX(-50%)'; v.style.opacity = '1'; }
+        i.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
       });
-      if(!isOpen && content){
-        content.style.display = 'block';
-        if(sign) sign.textContent = '\u2212';
+      if(!isOpen){
+        item.classList.add('open');
+        item.style.background = '#EAE3D8';
+        var body = item.querySelector('.faq-body');
+        if(body) body.style.gridTemplateRows = '1fr';
+        var vert = item.querySelector('.faq-vert');
+        if(vert){ vert.style.transform = 'translateX(-50%) rotate(90deg)'; vert.style.opacity = '0'; }
         btn.setAttribute('aria-expanded', 'true');
       }
     });
