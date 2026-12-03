@@ -114,67 +114,105 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 
 <!-- Login View -->
 <div id="login-view" style="flex-direction: column; align-items: center">
-<div class="pad" style="max-width: 440px; margin: 0 auto; padding: 160px 48px 180px; text-align: center; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>My Account</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h1 id="auth-title" style="margin: 36px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Sign in to <em>Still &amp; Social</em></h1>
+<div class="pad" style="max-width: 400px; margin: 0 auto; padding: 130px 48px 180px; display: flex; flex-direction: column; align-items: center">
 
-<form id="login-form" style="margin-top: 56px; width: 100%; display: flex; flex-direction: column; gap: 20px">
-<input type="text" id="login-name" class="acct-input" placeholder="Full name" style="display: none">
-<input type="email" id="login-email" class="acct-input" placeholder="Email address" required>
+<img src="/logos/stone-dark.png" alt="" aria-hidden="true" style="width: 48px; height: 48px; object-fit: contain; opacity: .6; margin-bottom: 48px">
+
+<h1 id="auth-title" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; text-align: center">Sign in</h1>
+<p id="auth-subtitle" style="margin: 16px 0 0; color: #6B5F52; text-align: center">Access your orders, profile and loyalty.</p>
+
+<form id="login-form" style="margin-top: 44px; width: 100%; display: flex; flex-direction: column; gap: 0">
+<input type="text" id="login-name" class="acct-input" placeholder="Full name" style="display: none; border-top: 1px solid #E3DBCF">
+<input type="email" id="login-email" class="acct-input" placeholder="Email address" required style="border-top: 1px solid #E3DBCF">
 <input type="password" id="login-password" class="acct-input" placeholder="Password" required minlength="6" style="letter-spacing:.1em!important">
-<input type="tel" id="login-phone" class="acct-input" placeholder="Phone number (optional)" style="display: none">
-<button type="submit" id="auth-submit" class="acct-btn">Sign in</button>
+<input type="tel" id="login-phone" class="acct-input" placeholder="Phone (optional)" style="display: none">
+<button type="submit" id="auth-submit" class="acct-btn" style="margin-top: 28px; width: 100%">Sign in</button>
 </form>
-<div id="login-msg" style="margin-top: 24px; font-size: 10px; color: #6B5F52; display: none"></div>
+<div id="login-msg" style="margin-top: 20px; font-size: 10px; color: #6B5F52; display: none; text-align: center"></div>
 
-<div style="margin-top: 56px; border-top: 1px solid #E3DBCF; padding-top: 36px; width: 100%">
-<p id="auth-toggle-text" style="color: #6B5F52; margin: 0">Don&#8217;t have an account?</p>
-<button type="button" id="auth-toggle" class="acct-btn-outline" style="margin-top: 20px; width: 100%">Create an account</button>
+<div style="margin-top: 44px; width: 100%; text-align: center">
+<button type="button" id="auth-toggle" style="background: none; border: 0; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #9F5136; padding: 8px 0; border-bottom: 1px solid transparent; transition: border-color .3s">Create an account</button>
 </div>
 </div>
 </div>
 
 <!-- Dashboard View -->
 <div id="dashboard-view" style="flex-direction: column; align-items: center">
-<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 160px 48px 80px; text-align: center; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>My Account</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Welcome <em>back.</em></h1>
-<p id="user-email" style="margin: 20px 0 0; color: #6B5F52"></p>
+
+<!-- Hero greeting -->
+<div style="background: #F1EBE2; width: 100%">
+<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 120px 48px 80px; text-align: center; display: flex; flex-direction: column; align-items: center">
+<img src="/logos/stone-dark.png" alt="" aria-hidden="true" style="width: 40px; height: 40px; object-fit: contain; opacity: .5; margin-bottom: 36px">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2">Welcome <em>back.</em></h1>
+<p id="user-email" style="margin: 16px 0 0; color: #6B5F52"></p>
+</div>
+</div>
+
+<!-- Quick actions -->
+<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 48px 48px 0; width: 100%">
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; text-align: center">
+<a href="/dining/book.html" style="padding: 24px 12px; background: #F1EBE2; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: background .3s">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5F52" stroke-width="1.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+<span style="font-size: 9px; letter-spacing: .2em; color: #6B5F52">Reserve</span>
+</a>
+<a href="/shop/" style="padding: 24px 12px; background: #F1EBE2; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: background .3s">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5F52" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+<span style="font-size: 9px; letter-spacing: .2em; color: #6B5F52">Shop</span>
+</a>
+<a href="https://www.stillandsocial.com/s/splash" target="_blank" style="padding: 24px 12px; background: #F1EBE2; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: background .3s">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5F52" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+<span style="font-size: 9px; letter-spacing: .2em; color: #6B5F52">Take Home</span>
+</a>
+</div>
 </div>
 
 <!-- Profile -->
-<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 0 48px 80px; width: 100%">
-<div style="border-top: 1px solid #E3DBCF; padding-top: 48px">
-<div style="font-size: 10px; letter-spacing: .28em; color: #9F5136; margin-bottom: 32px">Profile</div>
-<form id="profile-form" style="display: flex; flex-direction: column; gap: 20px">
-<input type="text" id="profile-name" class="acct-input" placeholder="Full name">
-<input type="tel" id="profile-phone" class="acct-input" placeholder="Phone number">
-<div style="display: flex; gap: 16px; margin-top: 12px">
-<button type="submit" class="acct-btn" style="flex: 1">Save profile</button>
+<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 48px 48px 0; width: 100%">
+<div style="background: #F1EBE2; padding: 36px 32px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px">
+<div style="font-size: 10px; letter-spacing: .28em; color: #9F5136">Your details</div>
+<button type="button" id="edit-toggle" style="background: none; border: 0; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #6B5F52; padding: 4px 0">Edit</button>
+</div>
+<div id="profile-display">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #E3DBCF">
+<span style="font-size: 10px; color: #6B5F52">Name</span>
+<span id="display-name" style="font-size: 11px; color: #2E2A28">&#8212;</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #E3DBCF">
+<span style="font-size: 10px; color: #6B5F52">Email</span>
+<span id="display-email" style="font-size: 11px; color: #2E2A28">&#8212;</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #E3DBCF">
+<span style="font-size: 10px; color: #6B5F52">Phone</span>
+<span id="display-phone" style="font-size: 11px; color: #2E2A28">&#8212;</span>
+</div>
+</div>
+</div>
+<form id="profile-form" style="display: none; flex-direction: column; gap: 16px">
+<input type="text" id="profile-name" class="acct-input" placeholder="Full name" style="background: #F8F5EF; padding: 14px 16px">
+<input type="tel" id="profile-phone" class="acct-input" placeholder="Phone number" style="background: #F8F5EF; padding: 14px 16px">
+<div style="display: flex; gap: 12px; margin-top: 8px">
+<button type="submit" class="acct-btn" style="flex: 1; padding: 14px 24px; min-height: 44px">Save</button>
+<button type="button" id="edit-cancel" class="acct-btn-outline" style="padding: 14px 24px">Cancel</button>
 </div>
 </form>
-<div id="profile-msg" style="margin-top: 16px; font-size: 10px; color: #6B5F52; display: none"></div>
-<div id="square-status" style="margin-top: 24px; font-size: 10px; color: #6B5F52"></div>
+<div id="profile-msg" style="margin-top: 12px; font-size: 10px; color: #6B5F52; display: none"></div>
+<div id="square-status" style="display: none"></div>
 </div>
 </div>
 
 <!-- Orders -->
-<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 0 48px 80px; width: 100%">
-<div style="border-top: 1px solid #E3DBCF; padding-top: 48px">
-<div style="font-size: 10px; letter-spacing: .28em; color: #9F5136; margin-bottom: 32px">Order History</div>
-<div id="orders-list" style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 10px; color: #6B5F52">Loading orders...</div>
-</div>
+<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 48px 48px 0; width: 100%">
+<div style="font-size: 10px; letter-spacing: .28em; color: #9F5136; margin-bottom: 24px">Order history</div>
+<div id="orders-list" style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 10px; color: #6B5F52; padding: 24px 0">Loading orders...</div>
 </div>
 </div>
 
-<!-- Actions -->
-<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 0 48px 180px; width: 100%">
-<div style="border-top: 1px solid #E3DBCF; padding-top: 48px; display: flex; gap: 16px; flex-wrap: wrap">
-<a href="/shop/" class="acct-btn-outline">Shop Rituals</a>
-<a href="/dining/book.html" class="acct-btn-outline">Reserve a table</a>
-<button type="button" id="logout-btn" class="acct-btn-outline" style="margin-left: auto">Sign out</button>
-</div>
+<!-- Sign out -->
+<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 64px 48px 180px; width: 100%">
+<button type="button" id="logout-btn" style="background: none; border: 0; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #6B5F52; padding: 8px 0; border-bottom: 1px solid #CFC4B4; transition: color .3s">Sign out</button>
 </div>
 </div>
 
@@ -248,24 +286,24 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   var authToggle = document.getElementById('auth-toggle');
   var authTitle = document.getElementById('auth-title');
   var authSubmit = document.getElementById('auth-submit');
-  var authToggleText = document.getElementById('auth-toggle-text');
+  var authSubtitle = document.getElementById('auth-subtitle');
   var nameField = document.getElementById('login-name');
   var phoneField = document.getElementById('login-phone');
 
   authToggle.addEventListener('click', function() {
     isSignUp = !isSignUp;
     if (isSignUp) {
-      authTitle.innerHTML = 'Create your <em>account</em>';
+      authTitle.innerHTML = 'Create account';
+      authSubtitle.textContent = 'Join Still & Social to track orders and earn rewards.';
       authSubmit.textContent = 'Create account';
-      authToggleText.textContent = 'Already have an account?';
-      authToggle.textContent = 'Sign in';
+      authToggle.textContent = 'Sign in instead';
       nameField.style.display = 'block';
       phoneField.style.display = 'block';
       nameField.required = true;
     } else {
-      authTitle.innerHTML = 'Sign in to <em>Still & Social</em>';
+      authTitle.innerHTML = 'Sign in';
+      authSubtitle.textContent = 'Access your orders, profile and loyalty.';
       authSubmit.textContent = 'Sign in';
-      authToggleText.textContent = "Don\u2019t have an account?";
       authToggle.textContent = 'Create an account';
       nameField.style.display = 'none';
       phoneField.style.display = 'none';
@@ -319,6 +357,29 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     }
   });
 
+  // Profile edit toggle
+  var profileDisplay = document.getElementById('profile-display');
+  var profileForm = document.getElementById('profile-form');
+  var editToggle = document.getElementById('edit-toggle');
+  var editCancel = document.getElementById('edit-cancel');
+
+  editToggle.addEventListener('click', function() {
+    profileDisplay.style.display = 'none';
+    profileForm.style.display = 'flex';
+    editToggle.style.display = 'none';
+  });
+  editCancel.addEventListener('click', function() {
+    profileDisplay.style.display = 'block';
+    profileForm.style.display = 'none';
+    editToggle.style.display = 'block';
+  });
+
+  function setDisplayProfile(name, email, phone) {
+    document.getElementById('display-name').textContent = name || '\u2014';
+    document.getElementById('display-email').textContent = email || '\u2014';
+    document.getElementById('display-phone').textContent = phone || '\u2014';
+  }
+
   // Load dashboard
   async function loadDashboard(session) {
     showView(dashView);
@@ -330,15 +391,15 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     if (prof.data) {
       document.getElementById('profile-name').value = prof.data.full_name || '';
       document.getElementById('profile-phone').value = prof.data.phone || '';
+      setDisplayProfile(prof.data.full_name, user.email, prof.data.phone);
       if (prof.data.square_customer_id) {
-        document.getElementById('square-status').textContent = 'Linked to Square';
         loadOrders(session.access_token, prof.data.square_customer_id);
       } else {
         syncSquare(session.access_token, user.email);
       }
     } else {
-      // First login - sync with Square
-      syncSquare(session.access_token, user.email);
+      setDisplayProfile(user.user_metadata?.full_name, user.email, user.user_metadata?.phone);
+      syncSquare(session.access_token, user.email, user.user_metadata?.full_name, user.user_metadata?.phone);
     }
   }
 
@@ -397,6 +458,7 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     var phone = document.getElementById('profile-phone').value;
     msg.style.display = 'block';
     msg.textContent = 'Saving...';
+    msg.style.color = '#6B5F52';
 
     var session = (await sb.auth.getSession()).data.session;
     if (!session) return;
@@ -412,8 +474,12 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     // Also sync name/phone to Square
     await syncSquare(session.access_token, session.user.email, name, phone);
 
-    msg.textContent = 'Profile saved.';
-    setTimeout(function(){ msg.style.display = 'none'; }, 3000);
+    msg.textContent = 'Saved.';
+    setDisplayProfile(name, session.user.email, phone);
+    profileDisplay.style.display = 'block';
+    profileForm.style.display = 'none';
+    editToggle.style.display = 'block';
+    setTimeout(function(){ msg.style.display = 'none'; }, 2000);
   });
 
   // Logout
