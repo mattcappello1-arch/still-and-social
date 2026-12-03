@@ -116,17 +116,20 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 <div id="login-view" style="flex-direction: column; align-items: center">
 <div class="pad" style="max-width: 440px; margin: 0 auto; padding: 160px 48px 180px; text-align: center; display: flex; flex-direction: column; align-items: center">
 <div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>My Account</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Sign in to <em>Still &amp; Social</em></h1>
-<p style="margin: 28px 0 0; color: #6B5F52">Enter your email and we&#8217;ll send you a magic link. No password needed.</p>
+<h1 id="auth-title" style="margin: 36px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Sign in to <em>Still &amp; Social</em></h1>
 
-<form id="login-form" style="margin-top: 56px; width: 100%; display: flex; flex-direction: column; gap: 24px">
+<form id="login-form" style="margin-top: 56px; width: 100%; display: flex; flex-direction: column; gap: 20px">
+<input type="text" id="login-name" class="acct-input" placeholder="Full name" style="display: none">
 <input type="email" id="login-email" class="acct-input" placeholder="Email address" required>
-<button type="submit" class="acct-btn">Send magic link</button>
+<input type="password" id="login-password" class="acct-input" placeholder="Password" required minlength="6" style="letter-spacing:.1em!important">
+<input type="tel" id="login-phone" class="acct-input" placeholder="Phone number (optional)" style="display: none">
+<button type="submit" id="auth-submit" class="acct-btn">Sign in</button>
 </form>
 <div id="login-msg" style="margin-top: 24px; font-size: 10px; color: #6B5F52; display: none"></div>
 
-<div style="margin-top: 72px; border-top: 1px solid #E3DBCF; padding-top: 36px; width: 100%">
-<p style="color: #6B5F52; margin: 0">New here? Enter your email above and we&#8217;ll create your account automatically.</p>
+<div style="margin-top: 56px; border-top: 1px solid #E3DBCF; padding-top: 36px; width: 100%">
+<p id="auth-toggle-text" style="color: #6B5F52; margin: 0">Don&#8217;t have an account?</p>
+<button type="button" id="auth-toggle" class="acct-btn-outline" style="margin-top: 20px; width: 100%">Create an account</button>
 </div>
 </div>
 </div>
@@ -233,32 +236,86 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     }
   });
 
-  // Listen for auth changes (magic link callback)
+  // Listen for auth changes
   sb.auth.onAuthStateChange(function(event, session) {
     if (event === 'SIGNED_IN' && session) {
       loadDashboard(session);
     }
   });
 
-  // Login form
+  // Sign in / Sign up toggle
+  var isSignUp = false;
+  var authToggle = document.getElementById('auth-toggle');
+  var authTitle = document.getElementById('auth-title');
+  var authSubmit = document.getElementById('auth-submit');
+  var authToggleText = document.getElementById('auth-toggle-text');
+  var nameField = document.getElementById('login-name');
+  var phoneField = document.getElementById('login-phone');
+
+  authToggle.addEventListener('click', function() {
+    isSignUp = !isSignUp;
+    if (isSignUp) {
+      authTitle.innerHTML = 'Create your <em>account</em>';
+      authSubmit.textContent = 'Create account';
+      authToggleText.textContent = 'Already have an account?';
+      authToggle.textContent = 'Sign in';
+      nameField.style.display = 'block';
+      phoneField.style.display = 'block';
+      nameField.required = true;
+    } else {
+      authTitle.innerHTML = 'Sign in to <em>Still & Social</em>';
+      authSubmit.textContent = 'Sign in';
+      authToggleText.textContent = "Don\u2019t have an account?";
+      authToggle.textContent = 'Create an account';
+      nameField.style.display = 'none';
+      phoneField.style.display = 'none';
+      nameField.required = false;
+    }
+    document.getElementById('login-msg').style.display = 'none';
+  });
+
+  // Login / Signup form
   document.getElementById('login-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     var email = document.getElementById('login-email').value;
+    var password = document.getElementById('login-password').value;
     var msg = document.getElementById('login-msg');
     msg.style.display = 'block';
-    msg.textContent = 'Sending magic link...';
+    msg.style.color = '#6B5F52';
 
-    var result = await sb.auth.signInWithOtp({
-      email: email,
-      options: { emailRedirectTo: window.location.origin + '/account' }
-    });
+    if (isSignUp) {
+      msg.textContent = 'Creating your account...';
+      var name = document.getElementById('login-name').value;
+      var phone = document.getElementById('login-phone').value;
 
-    if (result.error) {
-      msg.textContent = result.error.message;
-      msg.style.color = '#9F5136';
+      var result = await sb.auth.signUp({
+        email: email,
+        password: password,
+        options: { data: { full_name: name, phone: phone } }
+      });
+
+      if (result.error) {
+        msg.textContent = result.error.message;
+        msg.style.color = '#9F5136';
+      } else if (result.data.session) {
+        // Auto-confirmed, sync with Square
+        msg.textContent = 'Account created. Setting up...';
+        loadDashboard(result.data.session);
+      } else {
+        msg.textContent = 'Check your email to confirm your account.';
+      }
     } else {
-      msg.textContent = 'Check your email for the magic link.';
-      msg.style.color = '#6B5F52';
+      msg.textContent = 'Signing in...';
+      var result = await sb.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (result.error) {
+        msg.textContent = result.error.message;
+        msg.style.color = '#9F5136';
+      }
+      // onAuthStateChange handles the redirect
     }
   });
 
