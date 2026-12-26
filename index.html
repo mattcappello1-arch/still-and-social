@@ -132,7 +132,7 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   <source src="/images/hero-video.mp4"      type="video/mp4">
 </video>
 <audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="none"></audio>
-<button type="button" id="hero-sound" aria-pressed="false" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.4); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s">Sound on</button>
+<button type="button" id="hero-sound" aria-pressed="true" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.6); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s">Sound off</button>
 </div>
 <!-- Mobile action buttons -->
 <div class="mobile-actions" style="display: none; padding: 24px 24px 0; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto">
@@ -323,11 +323,27 @@ for home</div>
   }
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* --- Hero sound toggle --- */
+  /* --- Hero sound: auto-play on first interaction, toggle button --- */
   var heroBtn = document.getElementById('hero-sound');
   var heroMusic = document.getElementById('heroMusic');
+  var heroSoundStarted = false;
+  function startHeroMusic() {
+    if (heroSoundStarted || !heroMusic) return;
+    heroSoundStarted = true;
+    heroMusic.volume = 0.6;
+    heroMusic.play().catch(function(){});
+    document.removeEventListener('click', startHeroMusic);
+    document.removeEventListener('scroll', startHeroMusic);
+    document.removeEventListener('touchstart', startHeroMusic);
+  }
+  // Browsers require a user gesture before playing audio — start on first interaction
+  document.addEventListener('click', startHeroMusic, {once: true});
+  document.addEventListener('scroll', startHeroMusic, {once: true});
+  document.addEventListener('touchstart', startHeroMusic, {once: true});
+
   if (heroBtn && heroMusic) {
-    heroBtn.addEventListener('click', function() {
+    heroBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
       if (heroMusic.paused) {
         heroMusic.volume = 0.6;
         heroMusic.play();
