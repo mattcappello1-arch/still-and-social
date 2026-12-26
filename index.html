@@ -131,14 +131,8 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   <source src="/images/hero-video-hevc.mp4" type='video/mp4; codecs="hvc1"'>
   <source src="/images/hero-video.mp4"      type="video/mp4">
 </video>
-<audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="auto"></audio>
-<div id="hero-enter" style="position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(46,42,40,0.15)">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F8F5EF" stroke-width="1.2" style="opacity: 0.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-<span style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: #F8F5EF; opacity: 0.9">Enter with sound</span>
-</div>
-</div>
-<button type="button" id="hero-sound" aria-pressed="true" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.6); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s; display: none">Sound off</button>
+<audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="auto" autoplay></audio>
+<button type="button" id="hero-sound" aria-pressed="true" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.6); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s">Sound off</button>
 </div>
 <!-- Mobile action buttons -->
 <div class="mobile-actions" style="display: none; padding: 24px 24px 0; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto">
@@ -329,35 +323,48 @@ for home</div>
   }
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* --- Hero sound: enter overlay starts music synced to video --- */
+  /* --- Hero sound: autoplay, retry on first interaction if blocked --- */
   var heroBtn = document.getElementById('hero-sound');
   var heroMusic = document.getElementById('heroMusic');
   var heroVideo = document.querySelector('.hero-video');
-  var heroEnter = document.getElementById('hero-enter');
 
-  // Sync audio to video only on loop restart — no mid-playback corrections to avoid stutter
+  // Sync audio to video on loop restart only
   if (heroVideo) {
-    var lastVideoTime = 0;
+    var lastVT = 0;
     heroVideo.addEventListener('timeupdate', function() {
-      // Detect loop: video time jumped backwards significantly
-      if (heroVideo.currentTime < lastVideoTime - 1 && heroMusic && !heroMusic.paused) {
+      if (heroVideo.currentTime < lastVT - 1 && heroMusic && !heroMusic.paused) {
         heroMusic.currentTime = heroVideo.currentTime;
       }
-      lastVideoTime = heroVideo.currentTime;
+      lastVT = heroVideo.currentTime;
     });
   }
 
-  // "Enter with sound" overlay — starts music on tap
-  if (heroEnter) {
-    heroEnter.addEventListener('click', function() {
-      heroMusic.volume = 0.6;
-      heroMusic.currentTime = heroVideo ? heroVideo.currentTime : 0;
-      heroMusic.play().catch(function(){});
-      heroEnter.style.opacity = '0';
-      heroEnter.style.transition = 'opacity 0.5s ease';
-      setTimeout(function(){ heroEnter.style.display = 'none'; }, 500);
-      heroBtn.style.display = 'block';
-    });
+  // Try to autoplay immediately
+  if (heroMusic) {
+    heroMusic.volume = 0.6;
+    var p = heroMusic.play();
+    if (p && p.catch) {
+      p.catch(function() {
+        // Browser blocked autoplay — update button and retry on first interaction
+        heroBtn.textContent = 'Sound on';
+        heroBtn.setAttribute('aria-pressed', 'false');
+        heroBtn.style.background = 'rgba(46,42,40,0.4)';
+        function retryPlay() {
+          heroMusic.volume = 0.6;
+          if (heroVideo) heroMusic.currentTime = heroVideo.currentTime;
+          heroMusic.play();
+          heroBtn.textContent = 'Sound off';
+          heroBtn.setAttribute('aria-pressed', 'true');
+          heroBtn.style.background = 'rgba(46,42,40,0.6)';
+          document.removeEventListener('click', retryPlay);
+          document.removeEventListener('scroll', retryPlay);
+          document.removeEventListener('touchstart', retryPlay);
+        }
+        document.addEventListener('click', retryPlay, {once: true});
+        document.addEventListener('scroll', retryPlay, {once: true});
+        document.addEventListener('touchstart', retryPlay, {once: true});
+      });
+    }
   }
 
   // Sound toggle button
@@ -371,7 +378,7 @@ for home</div>
         heroBtn.style.background = 'rgba(46,42,40,0.4)';
       } else {
         heroMusic.volume = 0.6;
-        heroMusic.currentTime = heroVideo ? heroVideo.currentTime : 0;
+        if (heroVideo) heroMusic.currentTime = heroVideo.currentTime;
         heroMusic.play();
         heroBtn.textContent = 'Sound off';
         heroBtn.setAttribute('aria-pressed', 'true');
