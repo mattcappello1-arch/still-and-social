@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /account.html
+Disallow: /shop/checkout.html
+Disallow: /shop/success.html
+
+Sitemap: https://stillandsocial.com.au/sitemap.xml
