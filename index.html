@@ -331,12 +331,14 @@ for home</div>
     function tryUnmute() {
       heroVideo.muted = false;
       heroVideo.volume = 0.6;
+      // Ensure video keeps playing after unmuting
+      if (heroVideo.paused) heroVideo.play();
       heroBtn.textContent = 'Sound off';
       heroBtn.setAttribute('aria-pressed', 'true');
       heroBtn.style.background = 'rgba(46,42,40,0.6)';
     }
+    // Only unmute on click/tap — not scroll, as scroll-triggered unmute can pause the video
     document.addEventListener('click', tryUnmute, {once: true});
-    document.addEventListener('scroll', tryUnmute, {once: true});
     document.addEventListener('touchstart', tryUnmute, {once: true});
   }
 
