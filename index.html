@@ -123,9 +123,16 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 
 <section id="top">
 <div style="position: relative; height: min(82vh, 860px); min-height: 520px; max-height: 860px; background: #F8F5EF; overflow: hidden">
-<video autoplay muted loop playsinline style="position: absolute; top: 50%; left: 50%; min-width: 115%; min-height: 115%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover; background: #F8F5EF">
-<source src="/images/hero-video.mp4" type="video/mp4">
+<video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/images/hero-poster.jpg" style="position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover">
+  <source src="/images/hero-video-mobile-av1.mp4"  type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 767px)">
+  <source src="/images/hero-video-mobile-hevc.mp4" type='video/mp4; codecs="hvc1"'          media="(max-width: 767px)">
+  <source src="/images/hero-video-mobile.mp4"      type="video/mp4"                         media="(max-width: 767px)">
+  <source src="/images/hero-video-av1.mp4"  type='video/mp4; codecs="av01.0.08M.10"'>
+  <source src="/images/hero-video-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+  <source src="/images/hero-video.mp4"      type="video/mp4">
 </video>
+<audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="none"></audio>
+<button type="button" id="hero-sound" aria-pressed="false" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.4); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s">Sound on</button>
 </div>
 <!-- Mobile action buttons -->
 <div class="mobile-actions" style="display: none; padding: 24px 24px 0; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto">
@@ -315,6 +322,26 @@ for home</div>
     }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* --- Hero sound toggle --- */
+  var heroBtn = document.getElementById('hero-sound');
+  var heroMusic = document.getElementById('heroMusic');
+  if (heroBtn && heroMusic) {
+    heroBtn.addEventListener('click', function() {
+      if (heroMusic.paused) {
+        heroMusic.volume = 0.6;
+        heroMusic.play();
+        heroBtn.textContent = 'Sound off';
+        heroBtn.setAttribute('aria-pressed', 'true');
+        heroBtn.style.background = 'rgba(46,42,40,0.6)';
+      } else {
+        heroMusic.pause();
+        heroBtn.textContent = 'Sound on';
+        heroBtn.setAttribute('aria-pressed', 'false');
+        heroBtn.style.background = 'rgba(46,42,40,0.4)';
+      }
+    });
+  }
 
   /* --- Dining dropdown (hover on desktop, click fallback) --- */
   var diningMenu = document.getElementById('dining-menu');
