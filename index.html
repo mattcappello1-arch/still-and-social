@@ -131,7 +131,7 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   <source src="/images/hero-video-hevc.mp4" type='video/mp4; codecs="hvc1"'>
   <source src="/images/hero-video.mp4"      type="video/mp4">
 </video>
-<audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="none"></audio>
+<audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="auto"></audio>
 <div id="hero-enter" style="position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(46,42,40,0.15)">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F8F5EF" stroke-width="1.2" style="opacity: 0.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -335,17 +335,16 @@ for home</div>
   var heroVideo = document.querySelector('.hero-video');
   var heroEnter = document.getElementById('hero-enter');
 
-  // Keep audio synced to video time
-  function syncAudioToVideo() {
-    if (!heroMusic || !heroVideo || heroMusic.paused) return;
-    if (Math.abs(heroMusic.currentTime - heroVideo.currentTime) > 0.3) {
-      heroMusic.currentTime = heroVideo.currentTime;
-    }
-  }
+  // Sync audio to video only on loop restart — no mid-playback corrections to avoid stutter
   if (heroVideo) {
-    heroVideo.addEventListener('seeked', syncAudioToVideo);
-    heroVideo.addEventListener('playing', syncAudioToVideo);
-    setInterval(syncAudioToVideo, 2000);
+    var lastVideoTime = 0;
+    heroVideo.addEventListener('timeupdate', function() {
+      // Detect loop: video time jumped backwards significantly
+      if (heroVideo.currentTime < lastVideoTime - 1 && heroMusic && !heroMusic.paused) {
+        heroMusic.currentTime = heroVideo.currentTime;
+      }
+      lastVideoTime = heroVideo.currentTime;
+    });
   }
 
   // "Enter with sound" overlay — starts music on tap
