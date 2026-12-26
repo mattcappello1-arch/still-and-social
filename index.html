@@ -323,20 +323,38 @@ for home</div>
   }
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* --- Hero sound: auto-play on first interaction, toggle button --- */
+  /* --- Hero sound: synced to video, auto-play on first interaction --- */
   var heroBtn = document.getElementById('hero-sound');
   var heroMusic = document.getElementById('heroMusic');
+  var heroVideo = document.querySelector('.hero-video');
+  var heroSoundOn = true;
   var heroSoundStarted = false;
+
+  // Keep audio synced to video time
+  function syncAudioToVideo() {
+    if (!heroMusic || !heroVideo || heroMusic.paused) return;
+    if (Math.abs(heroMusic.currentTime - heroVideo.currentTime) > 0.3) {
+      heroMusic.currentTime = heroVideo.currentTime;
+    }
+  }
+
+  // Sync on video seek/loop
+  if (heroVideo) {
+    heroVideo.addEventListener('seeked', syncAudioToVideo);
+    heroVideo.addEventListener('playing', syncAudioToVideo);
+    // Check sync periodically
+    setInterval(syncAudioToVideo, 2000);
+  }
+
   function startHeroMusic() {
-    if (heroSoundStarted || !heroMusic) return;
+    if (heroSoundStarted || !heroMusic || !heroVideo || !heroSoundOn) return;
     heroSoundStarted = true;
     heroMusic.volume = 0.6;
+    heroMusic.currentTime = heroVideo.currentTime;
     heroMusic.play().catch(function(){});
-    document.removeEventListener('click', startHeroMusic);
-    document.removeEventListener('scroll', startHeroMusic);
-    document.removeEventListener('touchstart', startHeroMusic);
   }
-  // Browsers require a user gesture before playing audio — start on first interaction
+
+  // Browsers require a user gesture before playing audio
   document.addEventListener('click', startHeroMusic, {once: true});
   document.addEventListener('scroll', startHeroMusic, {once: true});
   document.addEventListener('touchstart', startHeroMusic, {once: true});
@@ -344,17 +362,20 @@ for home</div>
   if (heroBtn && heroMusic) {
     heroBtn.addEventListener('click', function(e) {
       e.stopPropagation();
-      if (heroMusic.paused) {
+      if (!heroMusic.paused) {
+        heroMusic.pause();
+        heroSoundOn = false;
+        heroBtn.textContent = 'Sound on';
+        heroBtn.setAttribute('aria-pressed', 'false');
+        heroBtn.style.background = 'rgba(46,42,40,0.4)';
+      } else {
+        heroSoundOn = true;
         heroMusic.volume = 0.6;
+        heroMusic.currentTime = heroVideo.currentTime;
         heroMusic.play();
         heroBtn.textContent = 'Sound off';
         heroBtn.setAttribute('aria-pressed', 'true');
         heroBtn.style.background = 'rgba(46,42,40,0.6)';
-      } else {
-        heroMusic.pause();
-        heroBtn.textContent = 'Sound on';
-        heroBtn.setAttribute('aria-pressed', 'false');
-        heroBtn.style.background = 'rgba(46,42,40,0.4)';
       }
     });
   }
