@@ -131,7 +131,9 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   <source src="/images/hero-video-hevc.mp4" type='video/mp4; codecs="hvc1"'>
   <source src="/images/hero-video.mp4"      type="video/mp4">
 </video>
-<button type="button" id="hero-sound" aria-pressed="true" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.6); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s">Sound off</button>
+<div id="hero-sound-icon" style="position: absolute; bottom: 24px; right: 24px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.4s ease">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F8F5EF" stroke-width="1.5" style="filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3))"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line id="sound-x1" x1="23" y1="9" x2="17" y2="15" style="display:none"/><line id="sound-x2" x1="17" y1="9" x2="23" y2="15" style="display:none"/><path id="sound-wave" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+</div>
 </div>
 <!-- Mobile action buttons -->
 <div class="mobile-actions" style="display: none; padding: 24px 24px 0; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto">
@@ -322,43 +324,53 @@ for home</div>
   }
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* --- Hero sound: try autoplay with sound, fall back to muted --- */
-  var heroBtn = document.getElementById('hero-sound');
+  /* --- Hero sound: click video to toggle, autoplay with sound --- */
   var heroVideo = document.querySelector('.hero-video');
+  var soundIcon = document.getElementById('hero-sound-icon');
+  var soundWave = document.getElementById('sound-wave');
+  var soundX1 = document.getElementById('sound-x1');
+  var soundX2 = document.getElementById('sound-x2');
+  var iconTimer = null;
 
-  // Video autoplays muted, unmute on first user interaction
+  function showSoundIcon() {
+    if (!soundIcon) return;
+    clearTimeout(iconTimer);
+    soundIcon.style.opacity = '1';
+    iconTimer = setTimeout(function() { soundIcon.style.opacity = '0'; }, 1500);
+  }
+
+  function updateIcon(muted) {
+    if (soundWave) soundWave.style.display = muted ? 'none' : '';
+    if (soundX1) soundX1.style.display = muted ? '' : 'none';
+    if (soundX2) soundX2.style.display = muted ? '' : 'none';
+  }
+
   if (heroVideo) {
-    // Try to play with sound immediately
+    heroVideo.style.cursor = 'pointer';
     heroVideo.volume = 0.6;
+
+    // Try autoplay with sound
     var p = heroVideo.play();
     if (p && p.catch) {
       p.catch(function() {
-        // Browser blocked — add muted and play, show Sound on button
         heroVideo.muted = true;
         heroVideo.play();
-        heroBtn.textContent = 'Sound on';
-        heroBtn.setAttribute('aria-pressed', 'false');
-        heroBtn.style.background = 'rgba(46,42,40,0.4)';
+        updateIcon(true);
+        showSoundIcon();
       });
     }
-  }
 
-  // Sound toggle button
-  if (heroBtn && heroVideo) {
-    heroBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      if (!heroVideo.muted) {
-        heroVideo.muted = true;
-        heroBtn.textContent = 'Sound on';
-        heroBtn.setAttribute('aria-pressed', 'false');
-        heroBtn.style.background = 'rgba(46,42,40,0.4)';
-      } else {
+    // Click video to toggle sound
+    heroVideo.addEventListener('click', function() {
+      if (heroVideo.muted) {
         heroVideo.muted = false;
         heroVideo.volume = 0.6;
-        heroBtn.textContent = 'Sound off';
-        heroBtn.setAttribute('aria-pressed', 'true');
-        heroBtn.style.background = 'rgba(46,42,40,0.6)';
+        if (heroVideo.paused) heroVideo.play();
+      } else {
+        heroVideo.muted = true;
       }
+      updateIcon(heroVideo.muted);
+      showSoundIcon();
     });
   }
 
