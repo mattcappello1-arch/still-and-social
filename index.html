@@ -132,7 +132,13 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   <source src="/images/hero-video.mp4"      type="video/mp4">
 </video>
 <audio id="heroMusic" src="/images/still-and-social-music.m4a" loop preload="none"></audio>
-<button type="button" id="hero-sound" aria-pressed="true" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.6); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s">Sound off</button>
+<div id="hero-enter" style="position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(46,42,40,0.15)">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F8F5EF" stroke-width="1.2" style="opacity: 0.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+<span style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: #F8F5EF; opacity: 0.9">Enter with sound</span>
+</div>
+</div>
+<button type="button" id="hero-sound" aria-pressed="true" style="position: absolute; bottom: 24px; right: 24px; background: rgba(46,42,40,0.6); border: 0; color: #F8F5EF; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; transition: background .3s; display: none">Sound off</button>
 </div>
 <!-- Mobile action buttons -->
 <div class="mobile-actions" style="display: none; padding: 24px 24px 0; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto">
@@ -323,12 +329,11 @@ for home</div>
   }
   window.addEventListener('scroll', onScroll, {passive:true});
 
-  /* --- Hero sound: synced to video, auto-play on first interaction --- */
+  /* --- Hero sound: enter overlay starts music synced to video --- */
   var heroBtn = document.getElementById('hero-sound');
   var heroMusic = document.getElementById('heroMusic');
   var heroVideo = document.querySelector('.hero-video');
-  var heroSoundOn = true;
-  var heroSoundStarted = false;
+  var heroEnter = document.getElementById('hero-enter');
 
   // Keep audio synced to video time
   function syncAudioToVideo() {
@@ -337,41 +342,37 @@ for home</div>
       heroMusic.currentTime = heroVideo.currentTime;
     }
   }
-
-  // Sync on video seek/loop
   if (heroVideo) {
     heroVideo.addEventListener('seeked', syncAudioToVideo);
     heroVideo.addEventListener('playing', syncAudioToVideo);
-    // Check sync periodically
     setInterval(syncAudioToVideo, 2000);
   }
 
-  function startHeroMusic() {
-    if (heroSoundStarted || !heroMusic || !heroVideo || !heroSoundOn) return;
-    heroSoundStarted = true;
-    heroMusic.volume = 0.6;
-    heroMusic.currentTime = heroVideo.currentTime;
-    heroMusic.play().catch(function(){});
+  // "Enter with sound" overlay — starts music on tap
+  if (heroEnter) {
+    heroEnter.addEventListener('click', function() {
+      heroMusic.volume = 0.6;
+      heroMusic.currentTime = heroVideo ? heroVideo.currentTime : 0;
+      heroMusic.play().catch(function(){});
+      heroEnter.style.opacity = '0';
+      heroEnter.style.transition = 'opacity 0.5s ease';
+      setTimeout(function(){ heroEnter.style.display = 'none'; }, 500);
+      heroBtn.style.display = 'block';
+    });
   }
 
-  // Browsers require a user gesture before playing audio
-  document.addEventListener('click', startHeroMusic, {once: true});
-  document.addEventListener('scroll', startHeroMusic, {once: true});
-  document.addEventListener('touchstart', startHeroMusic, {once: true});
-
+  // Sound toggle button
   if (heroBtn && heroMusic) {
     heroBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       if (!heroMusic.paused) {
         heroMusic.pause();
-        heroSoundOn = false;
         heroBtn.textContent = 'Sound on';
         heroBtn.setAttribute('aria-pressed', 'false');
         heroBtn.style.background = 'rgba(46,42,40,0.4)';
       } else {
-        heroSoundOn = true;
         heroMusic.volume = 0.6;
-        heroMusic.currentTime = heroVideo.currentTime;
+        heroMusic.currentTime = heroVideo ? heroVideo.currentTime : 0;
         heroMusic.play();
         heroBtn.textContent = 'Sound off';
         heroBtn.setAttribute('aria-pressed', 'true');
