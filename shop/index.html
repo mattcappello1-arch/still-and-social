@@ -116,7 +116,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 .shop-intro h1{margin:22px 0 18px}
 .shop-duo .ssr-item figure{width:clamp(270px,27vw,580px)}
 .shop-mist{height:clamp(200px,25vw,560px);margin-top:clamp(40px,5vw,110px)!important;-webkit-mask-image:linear-gradient(transparent,#000 48%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 48%,#000 60%,transparent)}
-.shop-mist img{object-position:50% 72%}
+.shop-mist img,.shop-mist video{object-position:50% 72%}
 .shop-tea{padding:clamp(30px,3vw,70px) 24px var(--air)}
 .shop-tea h2{margin-bottom:20px}
 .shop-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,90px);width:min(1500px,82vw);margin:clamp(36px,3.5vw,80px) auto 0}
@@ -195,16 +195,14 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 
 <div class="ssr">
 
-<div style="position: relative; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; background: #F7F5EF">
-<video autoplay muted loop playsinline preload="auto" style="position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover">
-<source src="/images/mountains-video.mp4" type="video/mp4">
-</video>
-</div>
-
 <!-- SHOP PAGE START -->
 <main>
 
-  <figure class="shop-band"><img src="/images/lake-band.jpg" alt="Watercolour of soft hills beside a still lake"></figure>
+  <figure class="shop-band" style="position: relative">
+    <video class="page-video" autoplay muted loop playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer">
+      <source src="/images/mountains-video.mp4" type="video/mp4">
+    </video>
+  </figure>
 
   <section class="shop-intro">
     <span class="ssr-label">Rituals of good living</span>
@@ -233,7 +231,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
     </div>
   </section>
 
-  <figure class="shop-mist"><img src="/images/daf9097e9443b398fa7fcd4953f26392.jpg" alt="Watercolour of the Dandenong Ranges in soft morning mist"></figure>
+  <figure class="shop-mist"><video class="page-video" autoplay muted loop playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer"><source src="/images/mountains-video.mp4" type="video/mp4"></video></figure>
 
   <section class="shop-tea">
     <h2>The ritual of <em>tea</em></h2>
@@ -405,6 +403,18 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       else if(diningOpen) toggleDining();
     }
   });
+
+  /* --- Page video sound: click to toggle --- */
+  document.querySelectorAll(".page-video").forEach(function(v){
+    v.volume=0.6;
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){v.muted=true;v.play()});
+    v.addEventListener("click",function(){
+      if(v.muted){v.muted=false;v.volume=0.6;if(v.paused)v.play()}
+      else{v.muted=true}
+    });
+  });
+
 })();
 </script>
 </body>

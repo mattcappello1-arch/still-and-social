@@ -176,12 +176,6 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 
 <div class="ssr">
 
-<div style="position: relative; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; background: #F7F5EF">
-<video autoplay muted loop playsinline preload="auto" style="position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover">
-<source src="/images/mountains-video.mp4" type="video/mp4">
-</video>
-</div>
-
 <!-- RITUALS PAGE START -->
 <main>
 
@@ -189,7 +183,11 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     <span class="ssr-label">Rituals</span>
     <h1>The feeling of Still &amp; Social,<br><em>carried home.</em></h1>
     <p>A collection devoted to the art of everyday living.</p>
-    <figure><img src="/images/daf9097e9443b398fa7fcd4953f26392.jpg" alt="Watercolour of the Dandenong Ranges in soft morning mist"></figure>
+    <figure style="position: relative">
+      <video class="page-video" autoplay muted loop playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer">
+        <source src="/images/mountains-video.mp4" type="video/mp4">
+      </video>
+    </figure>
   </section>
 
   <section class="ssr-words">
@@ -420,6 +418,18 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
         if(sign) sign.textContent = '\u2212';
         btn.setAttribute('aria-expanded', 'true');
       }
+    });
+  });
+
+  
+  /* --- Page video sound: click to toggle --- */
+  document.querySelectorAll(".page-video").forEach(function(v){
+    v.volume=0.6;
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){v.muted=true;v.play()});
+    v.addEventListener("click",function(){
+      if(v.muted){v.muted=false;v.volume=0.6;if(v.paused)v.play()}
+      else{v.muted=true}
     });
   });
 
