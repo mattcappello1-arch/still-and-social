@@ -102,10 +102,10 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 .ssr-item figure{width:clamp(260px,23vw,480px);aspect-ratio:1/1;margin-bottom:22px;mix-blend-mode:multiply}
 .ssr-item figure img{object-position:50% 88%}
 .ssr-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 38px}
-.ssr-item figure{position:relative}
-.ssr-item figure .wc-over{position:absolute;inset:0;transition:opacity .5s ease;mix-blend-mode:multiply}
-.ssr-item figure:hover .wc-over{opacity:0}
-@media(max-width:760px){.ssr-item figure .wc-over{display:none}}
+.ssr-item figure{position:relative;overflow:hidden}
+.ssr-item figure .real-photo{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;z-index:1}
+.ssr-item figure:hover .real-photo{opacity:1}
+@media(max-width:760px){.ssr-item figure .real-photo{opacity:1}.ssr-item figure .wc-art{display:none}}
 @media(max-width:760px){
   .ssr-row{grid-template-columns:1fr;min-height:0}
   .ssr-art{height:86vw;order:-1}
@@ -216,7 +216,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 
   <section class="ssr-row shop-duo">
     <div class="ssr-item is-beige">
-      <figure><a href="/shop/gift-of-pause.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/gift-of-pause-beach.jpg" alt="Gift of Pause" style="object-fit:cover"><img class="wc-over" src="/shop/assets/img/watercolour/art-gift-of-pause.jpg" alt=""></a></figure>
+      <figure><a href="/shop/gift-of-pause.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/gift-of-pause-beach.jpg" alt="Gift of Pause" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-gift-of-pause.jpg" alt=""></a></figure>
       <div>
         <h2><a class="ssr-name" href="/shop/gift-of-pause.html">Gift of <em>Pause</em></a></h2>
         <span class="ssr-price">$72</span>
@@ -225,7 +225,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       </div>
     </div>
     <div class="ssr-item ">
-      <figure><a href="/shop/signature-candle.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/candle-warm-sand.jpg" alt="Signature Candle" style="object-fit:cover"><img class="wc-over" src="/shop/assets/img/watercolour/art-signature-candle.jpg" alt=""></a></figure>
+      <figure><a href="/shop/signature-candle.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/candle-warm-sand.jpg" alt="Signature Candle" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-signature-candle.jpg" alt=""></a></figure>
       <div>
         <h2><a class="ssr-name" href="/shop/signature-candle.html">Signature <em>Candle</em></a></h2>
         <span class="ssr-price">$60</span>
@@ -242,7 +242,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
     <p>Three blends from Love Tea.</p>
     <div class="shop-trio">
     <div class="ssr-item ">
-      <figure><a href="/shop/love-tea-lemongrass.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-lemongrass-ginger.jpg" alt="Lemongrass Tea" style="object-fit:cover"><img class="wc-over" src="/shop/assets/img/watercolour/art-lemongrass.jpg" alt=""></a></figure>
+      <figure><a href="/shop/love-tea-lemongrass.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-lemongrass-ginger.jpg" alt="Lemongrass Tea" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-lemongrass.jpg" alt=""></a></figure>
       <div>
         <h3><a class="ssr-name" href="/shop/love-tea-lemongrass.html">Lemongrass &amp; Ginger</a></h3>
         <span class="ssr-price">$17</span>
@@ -251,7 +251,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       </div>
     </div>
     <div class="ssr-item ">
-      <figure><a href="/shop/love-tea-jasmine.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-jasmine-green.jpg" alt="Jasmine Green Tea" style="object-fit:cover"><img class="wc-over" src="/shop/assets/img/watercolour/art-jasmine.jpg" alt=""></a></figure>
+      <figure><a href="/shop/love-tea-jasmine.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-jasmine-green.jpg" alt="Jasmine Green Tea" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-jasmine.jpg" alt=""></a></figure>
       <div>
         <h3><a class="ssr-name" href="/shop/love-tea-jasmine.html">Jasmine Green</a></h3>
         <span class="ssr-price">$17</span>
@@ -260,7 +260,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       </div>
     </div>
     <div class="ssr-item ">
-      <figure><a href="/shop/love-tea-peppermint.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-peppermint.jpg" alt="Peppermint Tea" style="object-fit:cover"><img class="wc-over" src="/shop/assets/img/watercolour/art-peppermint.jpg" alt=""></a></figure>
+      <figure><a href="/shop/love-tea-peppermint.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-peppermint.jpg" alt="Peppermint Tea" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-peppermint.jpg" alt=""></a></figure>
       <div>
         <h3><a class="ssr-name" href="/shop/love-tea-peppermint.html">Peppermint</a></h3>
         <span class="ssr-price">$17</span>
@@ -274,7 +274,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
   <section class="ssr-row">
     <div class="ssr-art"><img style="object-position:82% 50%" src="/images/rituals-river.jpg" alt="Watercolour of a river winding through forest, seen from above"></div>
     <div class="ssr-item is-beige is-pack">
-      <figure><a href="/shop/tea-gift-pack.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/love-tea-trio.jpg" alt="3 Tea Gift Pack" style="object-fit:cover"><img class="wc-over" src="/shop/assets/img/watercolour/art-tea-gift-pack.jpg" alt=""></a></figure>
+      <figure><a href="/shop/tea-gift-pack.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/love-tea-trio.jpg" alt="3 Tea Gift Pack" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-tea-gift-pack.jpg" alt=""></a></figure>
       <div>
         <h2><a class="ssr-name" href="/shop/tea-gift-pack.html">3 Tea <em>Gift Pack</em></a></h2>
         <span class="ssr-price">$49</span>
