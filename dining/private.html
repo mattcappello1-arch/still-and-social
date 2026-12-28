@@ -21,9 +21,9 @@
 <meta property="og:image" content="https://stillandsocial.com.au/og-image.jpg">
 <meta name="theme-color" content="#F8F5EF">
 <link rel="canonical" href="https://stillandsocial.com.au/dining/private.html">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-bowl-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-bowl-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-bowl.png">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,14 +157,14 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 <div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>Enquire</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div><h2 style="margin: 32px 0 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Tell us about your gathering</h2>
 <p style="margin: 28px 0 0; max-width: 480px">Share a few details and our team will be in touch to shape the evening with you.</p>
 
-<form  style="margin-top: 72px; width: 100%; text-align: left; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px">
-<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Name</span><input type="text" required autocomplete="name" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
-<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Email</span><input type="email" required autocomplete="email" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
-<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Phone</span><input type="tel" required autocomplete="tel" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
-<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Preferred date</span><input type="date" required style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
-<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Number of guests</span><input type="number" required style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
-<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Occasion</span><input type="text" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
-<label style="display: block; grid-column: 1 / -1"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Anything we should know</span><textarea rows="3" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace; resize: vertical"></textarea></label>
+<form id="contact-form" style="margin-top: 72px; width: 100%; text-align: left; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px">
+<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Name</span><input name="name" type="text" required autocomplete="name" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
+<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Email</span><input name="email" type="email" required autocomplete="email" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
+<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Phone</span><input name="phone" type="tel" required autocomplete="tel" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
+<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Preferred date</span><input name="date" type="date" required style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
+<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Number of guests</span><input name="guests" type="number" required style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
+<label style="display: block"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Occasion</span><input name="occasion" type="text" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace"></label>
+<label style="display: block; grid-column: 1 / -1"><span style="display: block; margin-bottom: 10px; font-size: 10px; letter-spacing: .24em; color: #6B5F52">Anything we should know</span><textarea name="message" rows="3" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #CFC4B4; background: transparent; padding: 12px 0; color: #2E2A28; outline: none; font-family: 'DM Mono', monospace; resize: vertical"></textarea></label>
 <div style="grid-column: 1 / -1; display: flex; justify-content: center; margin-top: 16px"><button type="submit" style="background: #2E2A28; color: #F8F5EF; border: 1px solid #2E2A28; padding: 18px 32px; min-height: 52px; cursor: pointer; font-family: 'DM Mono', monospace">Send enquiry</button></div>
 </form>
 
@@ -330,7 +330,39 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   });
 
   /* --- Form handlers --- */
-  document.querySelectorAll('form').forEach(function(form){
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var btn = contactForm.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        var date = contactForm.querySelector('[name="date"]');
+        var guests = contactForm.querySelector('[name="guests"]');
+        var occasion = contactForm.querySelector('[name="occasion"]');
+        var msg = contactForm.querySelector('[name="message"]');
+        var details = 'Date: ' + (date ? date.value : '') + '\nGuests: ' + (guests ? guests.value : '') + '\nOccasion: ' + (occasion ? occasion.value : '') + '\n\n' + (msg ? msg.value : '');
+        await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: contactForm.querySelector('[name="name"]').value,
+            email: contactForm.querySelector('[name="email"]').value,
+            phone: contactForm.querySelector('[name="phone"]').value,
+            about: 'Private dining',
+            message: details,
+            form_type: 'Private Dining Enquiry',
+          }),
+        });
+      } catch (err) {}
+      contactForm.style.display = 'none';
+      var successEl = contactForm.parentElement.querySelector('.form-success');
+      if (successEl) successEl.style.display = 'flex';
+    });
+  }
+
+  document.querySelectorAll('form:not(#contact-form)').forEach(function(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var successEl = form.parentElement.querySelector('.form-success');

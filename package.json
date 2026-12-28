@@ -1,6 +1,7 @@
 {
   "private": true,
   "dependencies": {
+    "resend": "^6.51.2",
     "stripe": "^17.7.0"
   }
 }
