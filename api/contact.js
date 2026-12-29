@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   try {
     await resend.emails.send({
       from: 'Still & Social Website <onboarding@resend.dev>',
-      to: 'info@stillandsocial.com',
+      to: 'mattcappello1@gmail.com',
       replyTo: email,
       subject: `${type}: ${topic} — ${name}`,
       html: `
