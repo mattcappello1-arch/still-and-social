@@ -55,6 +55,81 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 #reserve-modal{display:none}
 #reserve-modal.open{display:flex}
 .screen{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.check circle{stroke-dasharray:190;stroke-dashoffset:190;animation:draw 1s ease .2s forwards}.check path{stroke-dasharray:50;stroke-dashoffset:50;animation:draw .6s ease 1s forwards}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes draw{to{stroke-dashoffset:0}}.acc{transition:color .3s}.acc:hover{color:#6B5F52}
+
+/* WELLNESS PAGE. Shares its base styles with the Rituals page. Everything is scoped to .ssr so it cannot affect the rest of the site. */
+.ssr{
+  --cream:#f7f5ef; --beige:#f0ebe4; --ink:#3a3430; --soft:#5f5449; --line:#c9bda5;
+  --display:"Moulin Light","Moulin","Cormorant Garamond",Georgia,serif;
+  --text:"Google Sans Code",ui-monospace,Menlo,monospace;
+  --air:clamp(110px,13vw,280px);         /* space around the quiet text sections */
+  --panel:clamp(600px,50vw,1080px);      /* height of each illustrated row */
+  color-scheme:light;background:var(--cream);color:var(--ink);text-align:center;
+  font:400 clamp(11.5px,.68vw,14px)/2.1 var(--text);-webkit-font-smoothing:antialiased
+}
+.ssr *{box-sizing:border-box;min-width:0}
+.ssr img{display:block;width:100%;height:100%;object-fit:cover}
+.ssr figure{margin:0;overflow:hidden}
+.ssr h1,.ssr h2{margin:0;font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.1em;line-height:1.35;text-wrap:balance}
+.ssr h1{font-size:clamp(24px,2.2vw,46px)}
+.ssr h2{font-size:clamp(21px,1.6vw,33px)}
+.ssr p{margin:0 auto;max-width:36em;color:var(--soft);text-transform:uppercase;letter-spacing:.09em;text-wrap:balance}
+.ssr-label{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--soft);text-transform:uppercase;letter-spacing:.16em}
+.ssr-label::before,.ssr-label::after{content:"";width:38px;height:1px;background:var(--line)}
+.ssr-price{display:block;margin-top:10px;letter-spacing:.12em;text-transform:uppercase}
+.ssr-link{display:inline-block;padding:12px 0 7px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:.14em;transition:border-color .5s}
+.ssr-link:hover{border-color:var(--ink)}
+.ssr-link:focus-visible{outline:2px solid var(--soft);outline-offset:6px}
+
+/* 1. opening */
+.ssr-hero{padding-top:clamp(80px,8vw,180px)}
+.ssr-hero h1{margin:26px 24px 22px}
+.ssr-hero p{padding-inline:24px}
+.ssr-hero figure{height:clamp(300px,40vw,900px);margin-top:clamp(10px,2vw,40px);
+  -webkit-mask-image:linear-gradient(transparent,#000 45%,#000 62%,transparent);mask-image:linear-gradient(transparent,#000 45%,#000 62%,transparent)}
+.ssr-hero img{object-position:50% 70%}
+
+/* 2. quiet text */
+.ssr-words{padding:var(--air) 24px}
+.ssr-words h2{margin-bottom:30px}
+.ssr-hero+.ssr-words{padding-top:clamp(40px,5vw,110px)}
+
+/* 3. illustrated rows, edge to edge */
+.ssr-row{display:grid;grid-template-columns:1fr 1fr;min-height:var(--panel)}
+.ssr-art{position:relative}
+.ssr-art img{position:absolute;inset:0}
+.ssr-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(56px,5vw,110px) 28px}
+.ssr-item.is-beige{background:var(--beige)}
+.ssr-item p{margin:24px auto 28px;max-width:32em}
+@media(max-width:760px){
+  .ssr-row{grid-template-columns:1fr;min-height:0}
+  .ssr-art{height:86vw;order:-1}
+  .ssr-item{padding-block:76px}
+}
+@media(prefers-reduced-motion:reduce){.ssr *{transition:none!important}}
+
+/* WELLNESS ONLY */
+html{scroll-behavior:smooth}
+.well-hero .ssr-link{margin-top:22px}
+.well-hero{padding-top:0}
+.well-hero figure{height:clamp(260px,33vw,760px);margin:0 0 clamp(24px,2.4vw,56px);-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 72%,transparent)}
+.well-hero img{object-position:50% 40%}
+.well-film{position:relative;width:min(1500px,82vw);margin:clamp(72px,8vw,170px) auto 0;aspect-ratio:16/9;overflow:hidden}
+.well-film video{display:block;width:100%;height:100%;object-fit:cover}
+.well-item h2{margin:20px 0 6px}
+.ssr-words .ssr-label+h2{margin-top:22px}
+.ssr-words>p+p{margin-top:1.8em}
+.ssr-item.well-item p{margin:22px auto 0}
+.ssr-item.well-item p+p{margin-top:1.6em}
+.well-three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,110px);width:min(1400px,82vw);margin:clamp(52px,5vw,110px) auto 0}
+.well-three h3{margin:0 0 18px;font:400 clamp(19px,1.35vw,27px)/1.35 var(--display);text-transform:uppercase;letter-spacing:.1em}
+.well-form{width:min(360px,100%);margin-top:36px}
+.well-form label{display:block;color:var(--soft);text-transform:uppercase;letter-spacing:.12em}
+.well-form input{width:100%;height:52px;margin:4px 0 22px;padding:0;border:0;border-bottom:1px solid var(--soft);border-radius:0;background:none;color:var(--ink);font:400 16px/1 var(--text);text-align:center}
+.well-form input:focus-visible{outline:0;border-bottom:2px solid var(--ink)}
+.well-form button{background:none;border-width:0 0 1px;border-style:solid;border-color:var(--line);border-radius:0;font:inherit;cursor:pointer}
+.ssr .well-note{min-height:2.1em;margin-top:16px}
+@media(max-width:760px){.well-film{width:100%}.well-hero img{object-position:80% 40%}.well-three{grid-template-columns:1fr;gap:56px;width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -124,77 +199,69 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 </header>
 
 
+<div class="ssr">
+<main>
 
-<section>
-<div class="pad" style="max-width: 760px; margin: 0 auto; padding: 160px 48px 96px; text-align: center; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>Wellness</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2; letter-spacing: .01em">A Return <em>to Oneself.</em></h1>
-<p style="margin: 32px 0 0; max-width: 520px">An invitation to slow down, restore balance and rediscover a deeper sense of wellbeing.</p>
-</div>
-<div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 48px">
-<div style="display: block; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; background: #E8DFD2"><img src="/images/wellness-gum.jpg" alt="Gum tree landscape illustration" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
-</div>
-</section>
+  <section class="ssr-hero well-hero">
+    <figure><img src="/images/wellness-gum.jpg" alt="Watercolour of a gum tree on a hill above misty ranges"></figure>
+    <span class="ssr-label">Wellness</span>
+    <h1>A Return <em>to Oneself.</em></h1>
+    <p>An invitation to slow down, restore balance and rediscover a deeper sense of wellbeing.</p>
+    <a class="ssr-link" href="#founding-circle">Join the Founding Circle</a>
+  </section>
 
-<div style="height: 140px" aria-hidden="true"></div>
+  <section class="well-film">
+    <video class="page-video" autoplay loop playsinline preload="auto" style="cursor: pointer">
+      <source src="/images/mountains-video.mp4" type="video/mp4">
+    </video>
+  </section>
 
-<section style="background: #F8F5EF">
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex: 1 1 480px; min-width: 0; min-height: 720px; background: #E8DFD2"><img src="/images/wellness-path.jpg" alt="Stone path illustration" style="display: block; width: 100%; height: 100%; min-height: 720px; object-fit: cover"></div>
-<div class="story" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; padding: 120px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center"><div style="max-width: 440px">
-<div style="display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #6B5F52; margin-bottom: 40px"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>Our Philosophy</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.25">A Sanctuary for the Senses.</h2>
-<p>An expression of our philosophy of good living, Still &amp; Social Wellness embraces a holistic approach to personal wellbeing.</p>
-<p>Through the restorative power of human touch, considered rituals and tranquil surroundings, our vision is to create an intimate sanctuary that nurtures the body, mind and spirit.</p>
-<p>A place to reconnect with oneself.</p></div></div>
-</div>
-</section>
+  <section class="ssr-words">
+    <span class="ssr-label">Our Philosophy</span>
+    <h2>A Sanctuary <em>for the Senses.</em></h2>
+    <p>An expression of our philosophy of good living, Still &amp; Social Wellness embraces a holistic approach to personal wellbeing.</p>
+    <p>Through the restorative power of human touch, considered rituals and tranquil surroundings, our vision is to create an intimate sanctuary that nurtures the body, mind and spirit.</p>
+    <p>A place to reconnect with oneself.</p>
+  </section>
 
-<section style="background: #F1EBE2">
-<div style="display: flex; flex-wrap: wrap-reverse">
-<div class="story" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; padding: 120px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center"><div style="max-width: 440px">
-<h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.25">A Sanctuary <em>in the Making.</em></h2>
-<p>A new expression of Still &amp; Social is taking shape. Intimate by nature, considered in every detail and devoted to the wellbeing of each individual.</p>
-<p>We look forward to welcoming you in time.</p></div></div>
-<div style="flex: 1 1 480px; min-width: 0; min-height: 720px; background: #E8DFD2"><img src="/images/3a42f75b6a40a8a665381e9146dd6f06.jpg" alt="Wildflower meadow" style="display: block; width: 100%; height: 100%; min-height: 720px; object-fit: cover"></div>
-</div>
-</section>
+  <section class="ssr-row">
+    <div class="ssr-art"><img src="/images/wellness-path-stones.jpg" alt="Watercolour of stepping stones leading through misty gum trees"></div>
+    <div class="ssr-item well-item is-beige">
+      <h2>A Sanctuary <em>in the Making.</em></h2>
+      <p>A new expression of Still &amp; Social is taking shape. Intimate by nature, considered in every detail and devoted to the wellbeing of each individual.</p>
+      <p>We look forward to welcoming you in time.</p>
+    </div>
+  </section>
 
-<section style="background: #F1EBE2">
-<div class="pad" style="max-width: 1200px; margin: 0 auto; padding: 180px 48px; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>The Experience</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h2 style="margin: 32px 0 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.2">Rituals of <em>Restoration</em></h2>
-<div style="margin-top: 80px; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #DDD4C7; border-bottom: 1px solid #DDD4C7">
-<div style="padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">The Art of Touch</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">A considered approach to bodywork, centred on individual wellbeing and the restorative qualities of human touch.</div>
-</div>
-<div style="padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; border-left: 1px solid #DDD4C7">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Moments of Stillness</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Time and space for quiet reflection, deep relaxation and a renewed sense of balance.</div>
-</div>
-<div style="padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; border-left: 1px solid #DDD4C7">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 22px; line-height: 1.3">Sensory Rituals</div>
-<div style="font-size: 10.5px; line-height: 2.1; color: #5A514B">Thoughtfully composed experiences that engage the senses through fragrance, warmth, texture and the beauty of natural elements.</div>
-</div>
-</div>
-</div>
-</section>
+  <section class="ssr-words">
+    <span class="ssr-label">The Experience</span>
+    <h2>Rituals of <em>Restoration</em></h2>
+    <div class="well-three">
+      <div><h3>The Art of Touch</h3><p>A considered approach to bodywork, centred on individual wellbeing and the restorative qualities of human touch.</p></div>
+      <div><h3>Moments of Stillness</h3><p>Time and space for quiet reflection, deep relaxation and a renewed sense of balance.</p></div>
+      <div><h3>Sensory Rituals</h3><p>Thoughtfully composed experiences that engage the senses through fragrance, warmth, texture and the beauty of natural elements.</p></div>
+    </div>
+  </section>
 
-<section>
-<div class="pad" style="max-width: 640px; margin: 0 auto; padding: 180px 48px; text-align: center; display: flex; flex-direction: column; align-items: center">
-<div style="display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #6B5F52"><span style="width: 40px; height: 1px; background: #CFC4B4"></span><span>A New Chapter</span><span style="width: 40px; height: 1px; background: #CFC4B4"></span></div>
-<h2 style="margin: 32px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.5">A Sanctuary <em>in the Making.</em></h2>
-<p style="margin: 24px 0 0; color: #4A4340">A new expression of Still &amp; Social is taking shape. Intimate by nature, considered in every detail and devoted to the wellbeing of each individual.</p>
-<p style="margin: 16px 0 0; color: #4A4340">We look forward to welcoming you in time.</p>
-<form style="margin-top: 56px; display: flex; width: 100%; max-width: 420px; border-bottom: 1px solid #B8AC9B">
-<label for="em3" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
-<input id="em3" type="email" placeholder="Email address" style="flex: 1; min-width: 0; border: 0; background: transparent; padding: 14px 0; font: 300 13px 'DM Mono', monospace; color: #2E2A28; outline: none">
-<button type="submit" style="border: 0; background: transparent; font: 400 10.5px 'DM Mono', monospace; letter-spacing: .24em; text-transform: uppercase; color: #2E2A28; padding: 14px 0 14px 16px; min-height: 44px; cursor: pointer">Join the Founding Circle</button>
-</form>
+  <section class="ssr-row">
+    <div class="ssr-item well-item is-beige" id="founding-circle">
+      <span class="ssr-label">A New Chapter</span>
+      <h2>A Sanctuary <em>in the Making.</em></h2>
+      <p>A new expression of Still &amp; Social is taking shape. Intimate by nature, considered in every detail and devoted to the wellbeing of each individual.</p>
+      <p>We look forward to welcoming you in time.</p>
+      <form class="well-form" id="circle-form">
+        <label for="circle-email">Email address</label>
+        <input id="circle-email" type="email" name="email" autocomplete="email" required>
+        <button class="ssr-link" type="submit">Join the Founding Circle</button>
+        <p class="well-note" id="circle-note" role="status"></p>
+      </form>
+    </div>
+    <div class="ssr-art"><img src="/images/wellness-path-ferns.jpg" alt="Watercolour of tree ferns in the mist of the Dandenong Ranges"></div>
+  </section>
 
+</main>
 </div>
-</section>
+
 
 <section style="background: #F1EBE2">
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 180px 48px; display: flex; flex-direction: column; align-items: center">
@@ -376,18 +443,6 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     });
   });
 
-  /* --- Form handlers --- */
-  document.querySelectorAll('form').forEach(function(form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var successEl = form.parentElement.querySelector('.form-success');
-      if(successEl){
-        form.style.display = 'none';
-        successEl.style.display = 'flex';
-      }
-    });
-  });
-
   /* --- Menu tabs (Menus page) --- */
   var tabBtns = document.querySelectorAll('[role="tab"]');
   var tabPanels = document.querySelectorAll('[role="tabpanel"]');
@@ -407,7 +462,43 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
       });
     });
   });
+
+  /* --- Founding Circle email form --- */
+  var circleForm = document.getElementById('circle-form');
+  if(circleForm){
+    circleForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var note = document.getElementById('circle-note');
+      var btn = circleForm.querySelector('button[type="submit"]');
+      btn.textContent = 'Joining...';
+      btn.disabled = true;
+      try {
+        await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: circleForm.querySelector('[name="email"]').value,
+            form_type: 'Founding Circle',
+          }),
+        });
+      } catch(err) {}
+      circleForm.querySelector('input').style.display = 'none';
+      btn.style.display = 'none';
+      note.textContent = 'Thank you. You are part of the Founding Circle.';
+    });
+  }
 })();
+
+/* --- Page video sound toggle --- */
+document.querySelectorAll(".page-video").forEach(function(v){
+  v.volume=0.6;
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(){v.muted=true;v.play()});
+  v.addEventListener("click",function(){
+    if(v.muted){v.muted=false;v.volume=0.6;if(v.paused)v.play()}
+    else{v.muted=true}
+  });
+});
 </script>
 </body>
 </html>
