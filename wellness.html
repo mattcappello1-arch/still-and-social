@@ -211,7 +211,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <section class="well-film">
-    <video class="page-video" autoplay loop playsinline preload="auto" style="cursor: pointer">
+    <video class="page-video" autoplay muted loop playsinline preload="auto" style="cursor: pointer">
       <source src="/images/mountains-video.mp4" type="video/mp4">
     </video>
   </section>
@@ -490,15 +490,24 @@ html{scroll-behavior:smooth}
 })();
 
 /* --- Page video sound toggle --- */
-document.querySelectorAll(".page-video").forEach(function(v){
-  v.volume=0.6;
-  var p=v.play();
-  if(p&&p.catch)p.catch(function(){v.muted=true;v.play()});
-  v.addEventListener("click",function(){
-    if(v.muted){v.muted=false;v.volume=0.6;if(v.paused)v.play()}
-    else{v.muted=true}
+var pageVideos=document.querySelectorAll(".page-video");
+  function unmuteAll(){
+    pageVideos.forEach(function(v){v.muted=false;v.volume=0.6;if(v.paused)v.play()});
+    document.removeEventListener("click",unmuteAll);
+    document.removeEventListener("touchstart",unmuteAll);
+    document.removeEventListener("scroll",unmuteAllScroll);
+  }
+  function unmuteAllScroll(){setTimeout(function(){unmuteAll()},100)}
+  document.addEventListener("click",unmuteAll,{once:true});
+  document.addEventListener("touchstart",unmuteAll,{once:true});
+  document.addEventListener("scroll",unmuteAllScroll,{once:true});
+  pageVideos.forEach(function(v){
+    v.addEventListener("click",function(e){
+      e.stopPropagation();
+      if(!v.muted){v.muted=true}
+      else{v.muted=false;v.volume=0.6;if(v.paused)v.play()}
+    });
   });
-});
 </script>
 </body>
 </html>

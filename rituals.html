@@ -191,7 +191,7 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
     <h1>The feeling of Still &amp; Social,<br><em>carried home.</em></h1>
     <p>A collection devoted to the art of everyday living.</p>
     <figure style="position: relative">
-      <video class="page-video" autoplay loop playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer">
+      <video class="page-video" autoplay muted loop playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer">
         <source src="/images/mountains-video.mp4" type="video/mp4">
       </video>
     </figure>
@@ -430,13 +430,24 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
 
   
   /* --- Page video sound: click to toggle --- */
-  document.querySelectorAll(".page-video").forEach(function(v){
-    v.volume=0.6;
-    var p=v.play();
-    if(p&&p.catch)p.catch(function(){v.muted=true;v.play()});
-    v.addEventListener("click",function(){
-      if(v.muted){v.muted=false;v.volume=0.6;if(v.paused)v.play()}
-      else{v.muted=true}
+  var pageVideos=document.querySelectorAll(".page-video");
+  // Unmute all videos on first interaction anywhere on the page
+  function unmuteAll(){
+    pageVideos.forEach(function(v){v.muted=false;v.volume=0.6;if(v.paused)v.play()});
+    document.removeEventListener("click",unmuteAll);
+    document.removeEventListener("touchstart",unmuteAll);
+    document.removeEventListener("scroll",unmuteAllScroll);
+  }
+  function unmuteAllScroll(){setTimeout(function(){unmuteAll()},100)}
+  document.addEventListener("click",unmuteAll,{once:true});
+  document.addEventListener("touchstart",unmuteAll,{once:true});
+  document.addEventListener("scroll",unmuteAllScroll,{once:true});
+  // Click on video toggles sound
+  pageVideos.forEach(function(v){
+    v.addEventListener("click",function(e){
+      e.stopPropagation();
+      if(!v.muted){v.muted=true}
+      else{v.muted=false;v.volume=0.6;if(v.paused)v.play()}
     });
   });
 
