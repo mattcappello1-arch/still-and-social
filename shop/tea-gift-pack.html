@@ -61,7 +61,8 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 #dining-menu{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility .5s ease}#dining-menu.open{opacity:1;visibility:visible;pointer-events:auto}
 #mobile-menu{display:none}#mobile-menu.open{display:flex}
 .acc{transition:color .3s}.acc:hover{color:#6B5F52}
-@media(max-width:760px){#explore-grid{grid-template-columns:1fr!important;max-width:300px;margin-left:auto;margin-right:auto}}
+.explore-tile{position:relative;overflow:hidden;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.explore-tile .real-photo{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;z-index:1}.explore-tile:hover .real-photo{opacity:1}.explore-tile:hover{transform:scale(1.03)}
+@media(max-width:760px){.explore-tile .real-photo{opacity:1}.explore-tile .wc-img{display:none}#explore-grid{grid-template-columns:1fr!important;max-width:300px;margin-left:auto;margin-right:auto}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"3 Tea Gift Pack","description":"All three Love Tea blends together — Lemongrass \& Ginger, Jasmine Green and Peppermint. Curated by Still \& Social.","image":"https://stillandsocial.com.au/shop/assets/img/love-tea-trio.jpg","brand":{"@type":"Brand","name":"Still \& Social"},"offers":{"@type":"Offer","price":"49.00","priceCurrency":"AUD","availability":"https://schema.org/InStock","url":"https://stillandsocial.com.au/shop/tea-gift-pack.html"}}
@@ -178,27 +179,27 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 <h2 style="margin: 32px 0 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(24px, 2vw, 30px); line-height: 1.2">From the <em>collection</em></h2>
 <div id="explore-grid" style="margin-top: 56px; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px">
 <a href="/shop/signature-candle.html" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: #2E2A28">
-<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2"><img src="/shop/assets/img/watercolour/art-signature-candle.jpg" alt="Signature Candle" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2" class="explore-tile"><img src="/shop/assets/img/candle-warm-sand.jpg" alt="" class="real-photo" style="width:100%;height:100%;object-fit:cover"><img src="/shop/assets/img/watercolour/art-signature-candle.jpg" class="wc-img" alt="Signature Candle" style="width:100%;height:100%;object-fit:cover"></div>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 20px; line-height: 1.3; text-transform: uppercase; letter-spacing: .1em">Signature Candle</div>
 <div data-price-for="VLREUBVDQK5Z5FWGIZVGN44L" style="font-size: 10.5px; color: #6B5F52">$60</div>
 </a>
 <a href="/shop/gift-of-pause.html" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: #2E2A28">
-<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2"><img src="/shop/assets/img/watercolour/art-gift-of-pause.jpg" alt="Gift of Pause" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2" class="explore-tile"><img src="/shop/assets/img/gift-of-pause-beach.jpg" alt="" class="real-photo" style="width:100%;height:100%;object-fit:cover"><img src="/shop/assets/img/watercolour/art-gift-of-pause.jpg" class="wc-img" alt="Gift of Pause" style="width:100%;height:100%;object-fit:cover"></div>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 20px; line-height: 1.3; text-transform: uppercase; letter-spacing: .1em">Gift of Pause</div>
 <div data-price-for="H7WO5CTS6VS74U4HUM5P7WSV" style="font-size: 10.5px; color: #6B5F52">$72</div>
 </a>
 <a href="/shop/love-tea-lemongrass.html" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: #2E2A28">
-<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2"><img src="/shop/assets/img/watercolour/art-lemongrass.jpg" alt="Lemongrass &amp; Ginger Tea" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2" class="explore-tile"><img src="/shop/assets/img/tea-lemongrass-ginger.jpg" alt="" class="real-photo" style="width:100%;height:100%;object-fit:cover"><img src="/shop/assets/img/watercolour/art-lemongrass.jpg" class="wc-img" alt="Lemongrass &amp; Ginger Tea" style="width:100%;height:100%;object-fit:cover"></div>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 20px; line-height: 1.3; text-transform: uppercase; letter-spacing: .1em">Lemongrass &amp; Ginger Tea</div>
 <div data-price-for="JHVISAL7J37Z6KZCJUJWTEUF" style="font-size: 10.5px; color: #6B5F52">$17</div>
 </a>
 <a href="/shop/love-tea-jasmine.html" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: #2E2A28">
-<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2"><img src="/shop/assets/img/watercolour/art-jasmine.jpg" alt="Jasmine Green Tea" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2" class="explore-tile"><img src="/shop/assets/img/tea-jasmine-green.jpg" alt="" class="real-photo" style="width:100%;height:100%;object-fit:cover"><img src="/shop/assets/img/watercolour/art-jasmine.jpg" class="wc-img" alt="Jasmine Green Tea" style="width:100%;height:100%;object-fit:cover"></div>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 20px; line-height: 1.3; text-transform: uppercase; letter-spacing: .1em">Jasmine Green Tea</div>
 <div data-price-for="BGJU6O4GI6TFLYOZFYZINNPT" style="font-size: 10.5px; color: #6B5F52">$17</div>
 </a>
 <a href="/shop/love-tea-peppermint.html" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: #2E2A28">
-<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2"><img src="/shop/assets/img/watercolour/art-peppermint.jpg" alt="Peppermint Tea" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #F1EBE2" class="explore-tile"><img src="/shop/assets/img/tea-peppermint.jpg" alt="" class="real-photo" style="width:100%;height:100%;object-fit:cover"><img src="/shop/assets/img/watercolour/art-peppermint.jpg" class="wc-img" alt="Peppermint Tea" style="width:100%;height:100%;object-fit:cover"></div>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 20px; line-height: 1.3; text-transform: uppercase; letter-spacing: .1em">Peppermint Tea</div>
 <div data-price-for="L45DJGTWNJJ3UASGMOLBXY3W" style="font-size: 10.5px; color: #6B5F52">$17</div>
 </a>
