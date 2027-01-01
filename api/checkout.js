@@ -25,14 +25,24 @@ module.exports = async function handler(req, res) {
       return res.status(500).json({ error: 'Square not configured' });
     }
 
-    const lineItems = items.map(item => ({
-      name: String(item.name),
-      quantity: String(item.quantity || 1),
-      base_price_money: {
-        amount: parseInt(item.price, 10),
-        currency: 'AUD'
+    // Use catalog_object_id when available so prices come from Square catalog (single source of truth)
+    // Fall back to ad-hoc pricing if no catalog ID
+    const lineItems = items.map(item => {
+      if (item.catalog_object_id) {
+        return {
+          catalog_object_id: item.catalog_object_id,
+          quantity: String(item.quantity || 1),
+        };
       }
-    }));
+      return {
+        name: String(item.name),
+        quantity: String(item.quantity || 1),
+        base_price_money: {
+          amount: parseInt(item.price, 10),
+          currency: 'AUD'
+        }
+      };
+    });
 
     const idempotencyKey = crypto.randomUUID();
 

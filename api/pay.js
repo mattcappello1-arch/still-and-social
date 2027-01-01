@@ -45,7 +45,15 @@ module.exports = async function handler(req, res) {
 
     /* ---------- 1. Create Square Order ---------- */
     const lineItems = items.map(item => {
-      const li = {
+      // When catalog_object_id exists, use catalog price (single source of truth from Square)
+      // Otherwise fall back to the cart price
+      if (item.catalog_object_id) {
+        return {
+          catalog_object_id: item.catalog_object_id,
+          quantity: String(item.quantity || 1),
+        };
+      }
+      return {
         name: String(item.name),
         quantity: String(item.quantity || 1),
         base_price_money: {
@@ -53,10 +61,6 @@ module.exports = async function handler(req, res) {
           currency: 'AUD'
         }
       };
-      if (item.catalog_object_id) {
-        li.catalog_object_id = item.catalog_object_id;
-      }
-      return li;
     });
 
     const orderBody = {
