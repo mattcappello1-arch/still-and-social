@@ -231,7 +231,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       <figure><a href="/shop/signature-candle.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/candle-warm-sand.jpg" alt="Signature Candle" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-signature-candle.jpg" alt=""></a></figure>
       <div>
         <h2><a class="ssr-name" href="/shop/signature-candle.html">Signature <em>Candle</em></a></h2>
-        <span class="ssr-price">$60</span>
+        <span class="ssr-price" data-price-for="VLREUBVDQK5Z5FWGIZVGN44L">$60</span>
         <p>Coconut soy blend, poured in small batches.</p>
         <button class="ssr-link" type="button" onclick="ssAddToCart({name:'Signature Candle',price:6000,quantity:1,image:'assets/img/candle-warm-sand.jpg',catalog_object_id:'VLREUBVDQK5Z5FWGIZVGN44L'})" aria-label="Add Signature Candle to cart">Add to cart</button>
       </div>
@@ -248,7 +248,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       <figure><a href="/shop/love-tea-lemongrass.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/tea-lemongrass-ginger.jpg" alt="Lemongrass Tea" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-lemongrass.jpg" alt=""></a></figure>
       <div>
         <h3><a class="ssr-name" href="/shop/love-tea-lemongrass.html">Lemongrass &amp; Ginger</a></h3>
-        <span class="ssr-price">$17</span>
+        <span class="ssr-price" data-price-for="JHVISAL7J37Z6KZCJUJWTEUF" data-price-for="BGJU6O4GI6TFLYOZFYZINNPT" data-price-for="L45DJGTWNJJ3UASGMOLBXY3W">$17</span>
         <p>Bright lemongrass, warm ginger.</p>
         <button class="ssr-link" type="button" onclick="ssAddToCart({name:'Lemongrass &amp; Ginger Tea',price:1700,quantity:1,image:'assets/img/tea-lemongrass-ginger.jpg',catalog_object_id:'JHVISAL7J37Z6KZCJUJWTEUF'})" aria-label="Add Lemongrass &amp; Ginger to cart">Add to cart</button>
       </div>
@@ -280,7 +280,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
       <figure><a href="/shop/tea-gift-pack.html" tabindex="-1" aria-hidden="true"><img src="/shop/assets/img/love-tea-trio.jpg" alt="3 Tea Gift Pack" class="real-photo" style="object-fit:cover"><img class="wc-art" src="/shop/assets/img/watercolour/art-tea-gift-pack.jpg" alt=""></a></figure>
       <div>
         <h2><a class="ssr-name" href="/shop/tea-gift-pack.html">3 Tea <em>Gift Pack</em></a></h2>
-        <span class="ssr-price">$49</span>
+        <span class="ssr-price" data-price-for="MW6CGMI3LJPD2WQ655GFXRDI">$49</span>
         <p>All three Love Teas together.</p>
         <button class="ssr-link" type="button" onclick="ssAddToCart({name:'3 Tea Gift Pack',price:4900,quantity:1,image:'assets/img/love-tea-trio.jpg',catalog_object_id:'MW6CGMI3LJPD2WQ655GFXRDI'})" aria-label="Add 3 Tea Gift Pack to cart">Add to cart</button>
       </div>
@@ -434,6 +434,28 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
   });
 
 })();
+</script>
+
+<script>
+// Sync prices with Square catalog
+fetch('/api/catalog').then(function(r){return r.json()}).then(function(d){
+  if(!d.products)return;
+  var map={};
+  d.products.forEach(function(p){map[p.catalog_object_id]=p});
+  // Update displayed prices
+  document.querySelectorAll('[data-price-for]').forEach(function(el){
+    var prod=map[el.dataset.priceFor];
+    if(prod)el.textContent=prod.price_display;
+  });
+  // Update ssAddToCart onclick prices
+  document.querySelectorAll('[onclick*="ssAddToCart"]').forEach(function(btn){
+    var m=btn.getAttribute('onclick').match(/catalog_object_id:\s*'([^']+)'/);
+    if(!m)return;
+    var prod=map[m[1]];
+    if(!prod)return;
+    btn.setAttribute('onclick',btn.getAttribute('onclick').replace(/price:\s*\d+/,'price:'+prod.price));
+  });
+}).catch(function(){});
 </script>
 </body>
 </html>

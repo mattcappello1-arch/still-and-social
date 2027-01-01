@@ -484,5 +484,27 @@ input::placeholder{color:#8C8073;text-transform:uppercase;letter-spacing:.24em}
   });
 })();
 </script>
+
+<script>
+// Sync prices with Square catalog
+fetch('/api/catalog').then(function(r){return r.json()}).then(function(d){
+  if(!d.products)return;
+  var map={};
+  d.products.forEach(function(p){map[p.catalog_object_id]=p});
+  // Update displayed prices
+  document.querySelectorAll('[data-price-for]').forEach(function(el){
+    var prod=map[el.dataset.priceFor];
+    if(prod)el.textContent=prod.price_display;
+  });
+  // Update ssAddToCart onclick prices
+  document.querySelectorAll('[onclick*="ssAddToCart"]').forEach(function(btn){
+    var m=btn.getAttribute('onclick').match(/catalog_object_id:\s*'([^']+)'/);
+    if(!m)return;
+    var prod=map[m[1]];
+    if(!prod)return;
+    btn.setAttribute('onclick',btn.getAttribute('onclick').replace(/price:\s*\d+/,'price:'+prod.price));
+  });
+}).catch(function(){});
+</script>
 </body>
 </html>

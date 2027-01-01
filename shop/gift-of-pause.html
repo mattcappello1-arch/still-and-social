@@ -141,7 +141,7 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
 <div style="max-width: 420px">
 <div style="font-size: 10px; letter-spacing: .3em; color: #6B5F52">Rituals</div>
 <h1 style="margin: 24px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(30px, 3vw, 42px); line-height: 1.15">Gift of Pause</h1>
-<div style="margin-top: 18px; font-size: 11px; color: #2E2A28">$72</div>
+<div style="margin-top: 18px; font-size: 11px; color: #2E2A28" data-price-for="H7WO5CTS6VS74U4HUM5P7WSV">$72</div>
 <p style="margin: 36px 0 0">Our signature candle paired with a Love Tea of your choice. Light the candle. Pour the tea. Let the day soften.</p>
 <fieldset style="margin: 44px 0 0; padding: 0; border: 0">
 <legend style="font-size: 10px; letter-spacing: .3em; color: #6B5F52; margin-bottom: 16px">Choose your tea</legend>
@@ -321,6 +321,28 @@ label span{display:block;margin-bottom:10px;font-size:10px;color:#6B5F52}
     });
   });
 })();
+</script>
+
+<script>
+// Sync prices with Square catalog
+fetch('/api/catalog').then(function(r){return r.json()}).then(function(d){
+  if(!d.products)return;
+  var map={};
+  d.products.forEach(function(p){map[p.catalog_object_id]=p});
+  // Update displayed prices
+  document.querySelectorAll('[data-price-for]').forEach(function(el){
+    var prod=map[el.dataset.priceFor];
+    if(prod)el.textContent=prod.price_display;
+  });
+  // Update ssAddToCart onclick prices
+  document.querySelectorAll('[onclick*="ssAddToCart"]').forEach(function(btn){
+    var m=btn.getAttribute('onclick').match(/catalog_object_id:\s*'([^']+)'/);
+    if(!m)return;
+    var prod=map[m[1]];
+    if(!prod)return;
+    btn.setAttribute('onclick',btn.getAttribute('onclick').replace(/price:\s*\d+/,'price:'+prod.price));
+  });
+}).catch(function(){});
 </script>
 </body>
 </html>
